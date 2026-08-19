@@ -1,0 +1,4 @@
+- [x] Update `gradle-wrapper.properties` to version 8.10.2
+- [/] Verify `settings.gradle.kts` configuration
+- [ ] Run Gradle sync
+- [ ] Verify build health
