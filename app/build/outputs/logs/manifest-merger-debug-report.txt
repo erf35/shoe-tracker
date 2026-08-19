@@ -1,0 +1,922 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:2:1-71:12
+MERGED from [androidx.credentials:credentials:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\9f2c05090b7e25256d76d45db5c5ade1\transformed\jetified-credentials-1.3.0-alpha01\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:17:1-44:12
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\12a1217ecf173eb1964b52edb7b74844\transformed\jetified-googleid-1.1.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.material:material:1.10.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\670c71b6f360fc60fb19fd071b77d75e\transformed\material-1.10.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.glance:glance:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\7ee0c1ed58f506b2ffa4bc20df5f993e\transformed\jetified-glance-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:17:1-56:12
+MERGED from [androidx.glance:glance-material3:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24ef2e6964d2a8ff839e7129f0948af3\transformed\jetified-glance-material3-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3:1.1.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6c9ba5a24d4e5d42d604de4622257090\transformed\jetified-material3-1.1.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.navigation:navigation-common:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\90c8c019e1418776c964d3e801257473\transformed\navigation-common-2.7.5\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-runtime:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1124b59147c0d9eb9eff3dcaed31d5d8\transformed\navigation-runtime-2.7.5\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bc05f466a9af80d3955e05f92747e643\transformed\navigation-common-ktx-2.7.5\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\965556d58a9bbe64756ab0d51b5643d2\transformed\navigation-runtime-ktx-2.7.5\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-compose:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\39752b19de01a4d59fbe659c3d1da43a\transformed\jetified-navigation-compose-2.7.5\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cbab188b707949e3a4ca78f47d8066e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5086b29dad3c4f30cd3bac1c3a5957d7\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\04482c0991bf145649bba30b6d5e03e7\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:17:1-40:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\71dcdde691248dc65cbe88c930be752f\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-fido:20.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6308137ca580804b34ff1558be0341a2\transformed\jetified-play-services-fido-20.1.0\AndroidManifest.xml:2:1-10:12
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\68fae4256a6a54f8c8f0ee22b6fd6487\transformed\jetified-play-services-auth-api-phone-18.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\916151dcbcd541d50019880c10e98800\transformed\jetified-play-services-auth-base-18.0.4\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:16:1-24:12
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f6642372636f8c8bebd357fcec3a7ca5\transformed\jetified-datastore-preferences-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4b4431593dedd602b5ebb9258e9c1b9e\transformed\jetified-datastore-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\26b7617fd47dabf5dd5f5ca59eef8390\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6fd641f7a8af9122ba0ac8792f6e270e\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d44493d619d3b9863be7f0f2979245e1\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\56c05a38d7f45b0df605e2df0da8b944\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:17:1-145:12
+MERGED from [androidx.compose.animation:animation-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\895ddef17021cc624782e4cb3ce2f0f0\transformed\jetified-animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\065a39781d27e72f7ebc2b634dae5a72\transformed\jetified-material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8321bc106ea492ccd8f286f8882d264c\transformed\jetified-material-ripple-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\32cb1a3a53204f66c52d84c43538a38c\transformed\jetified-animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6929659f9d69031d3e4ca61b3bb77bd3\transformed\jetified-foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a4a961b5003978d626370c05948be8a1\transformed\jetified-foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bee2a6564c4739e8e197d9211767cc0b\transformed\jetified-ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15060f52125f1e156afbaa4410a2bbfa\transformed\jetified-ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b50bb23905b86f1328bd8ae9688a60ca\transformed\jetified-ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24fbfaaaa9a50ba3cbb1861f5a890e9d\transformed\jetified-ui-tooling-preview-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cc37edd4087337ea19f69418c8a6974\transformed\jetified-ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\feb192dc4c1e7eeb62a3a9faedbe3a7e\transformed\jetified-ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a05f36d5d9b0868bd836fb70075aa6d9\transformed\jetified-emoji2-views-helper-1.4.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d348fa4f63316b05d464267983902da3\transformed\jetified-lifecycle-service-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f5365e85efcc188a05b87546a1d2b2c5\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\31eb379d2caa2a10e78d2472cc187a0f\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\44fb006aa7d83b5d871bbf1045635205\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ab105e9c7d352c28efc3b5ed230f691\transformed\jetified-lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\25c16d0662fa646fc7cffef6209d4d96\transformed\jetified-savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bcddc7583d9560155f010e707d8eb6ee\transformed\jetified-savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3b814ace801b92362b8925436d22a581\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ebf64673dcd918dd430a25b159175ba3\transformed\jetified-lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e08883cc4be160a683516ccf0515d956\transformed\jetified-ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c02803fa872a8b7a87e4c85ddc6263ca\transformed\jetified-runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2a53511f02a18b466911dcb6d200333\transformed\jetified-runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\888479b97d93b2e91b9454da14fe49be\transformed\jetified-play-services-tasks-18.0.1\AndroidManifest.xml:2:1-6:12
+MERGED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:16:1-26:12
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\efrem\.gradle\caches\8.10.2\transforms\40ebd23d1186aeba9fa08f1b3b2eb518\transformed\fragment-1.3.6\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\95f51556d6f9e211ac7519c727ddc524\transformed\jetified-activity-1.8.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5cfbc29c7ddbce15521bd591e1430553\transformed\jetified-activity-compose-1.8.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2b40a898fd17428ae91bb94ca0bf410b\transformed\jetified-activity-ktx-1.8.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d9ef924c1371be7929f8e589f61f7110\transformed\jetified-customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8944aebddcaa6c7e8ace68c8a77ee6a\transformed\jetified-core-ktx-1.12.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2654fae80ad39a8be82f4f235bb34f30\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c1358411d9255f61497c83f00a670ce5\transformed\drawerlayout-1.1.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3405facc103ee3b5af96f0ac12178895\transformed\transition-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8e9da794b5a27d643de28188ce3041d\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a8159afcbc86d5dbae3ae497d2ff28ef\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1ef1f01348967c88f846ce978b73776d\transformed\recyclerview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\59c9b6876c81c7ef42d8d2109f0e21e6\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cefa6dd4b1d5c925d459a41c718af52c\transformed\customview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e2c2fea0808b82ea518d8c6011d1a251\transformed\jetified-autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cb428dd6918217f916a0bdbbef370804\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2512512d3421a6153295313d6f91829\transformed\jetified-lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\63f5f8423b1765b1cd26fac6131fa9f4\transformed\jetified-annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\42bd01ba31262e8d8065a9326434f1c6\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f9aad0d60e77e9ac6bb48867543e98eb\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a0304ab467cdd01661c3d2b32c19a0dd\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f98119018ed253561b98c43224428b9c\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\79a23cbc1c6fc1affb26de6a17fda4a9\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6e1dd3d2fc35712fce18b8fbc044a6aa\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\527cd804c556726b665e1324b606e427\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8c41b2cacf2cd40020980c7ccb92058b\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e29427936dfeb01c5894d93eee7bc7de\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-framework:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\072726364a7f0fce50c96fa327ba437c\transformed\sqlite-framework-2.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.sqlite:sqlite:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a15f99f7a0634b7b7b530d929ae1b204\transformed\sqlite-2.1.0\AndroidManifest.xml:17:1-24:12
+	package
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.NFC
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:5:5-62
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:5:22-59
+uses-feature#android.hardware.nfc
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:6:5-81
+	android:required
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:6:55-78
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:6:19-54
+uses-permission#android.permission.INTERNET
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:9:5-67
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:9:22-64
+uses-permission#android.permission.health.READ_STEPS
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:12:5-76
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:12:22-73
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:15:5-77
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:15:22-74
+application
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:17:5-69:19
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:17:5-69:19
+MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:23:5-42:19
+MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:23:5-42:19
+MERGED from [com.google.android.material:material:1.10.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\670c71b6f360fc60fb19fd071b77d75e\transformed\material-1.10.0\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.10.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\670c71b6f360fc60fb19fd071b77d75e\transformed\material-1.10.0\AndroidManifest.xml:22:5-20
+MERGED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:22:5-54:19
+MERGED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:22:5-54:19
+MERGED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cbab188b707949e3a4ca78f47d8066e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cbab188b707949e3a4ca78f47d8066e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
+MERGED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:22:5-38:19
+MERGED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:22:5-38:19
+MERGED from [com.google.android.gms:play-services-fido:20.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6308137ca580804b34ff1558be0341a2\transformed\jetified-play-services-fido-20.1.0\AndroidManifest.xml:7:5-8:19
+MERGED from [com.google.android.gms:play-services-fido:20.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6308137ca580804b34ff1558be0341a2\transformed\jetified-play-services-fido-20.1.0\AndroidManifest.xml:7:5-8:19
+MERGED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:19:5-23:19
+MERGED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:19:5-23:19
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:30:5-143:19
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:30:5-143:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [com.google.android.gms:play-services-tasks:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\888479b97d93b2e91b9454da14fe49be\transformed\jetified-play-services-tasks-18.0.1\AndroidManifest.xml:5:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\888479b97d93b2e91b9454da14fe49be\transformed\jetified-play-services-tasks-18.0.1\AndroidManifest.xml:5:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:20:5-24:19
+MERGED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:20:5-24:19
+MERGED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:23:5-28:19
+MERGED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:23:5-28:19
+MERGED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a0304ab467cdd01661c3d2b32c19a0dd\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a0304ab467cdd01661c3d2b32c19a0dd\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:24:5-29:19
+MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:24:5-29:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:22:9-35
+	android:label
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:20:9-41
+	android:roundIcon
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:21:9-54
+	android:icon
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:19:9-43
+	android:allowBackup
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:18:9-35
+	android:theme
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:23:9-49
+activity#com.example.shoetracker.MainActivity
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:25:9-46:20
+	android:launchMode
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:28:13-43
+	android:exported
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:27:13-36
+	android:theme
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:29:13-53
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:26:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:30:13-33:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:31:17-69
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:31:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:32:17-77
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:32:27-74
+intent-filter#action:name:android.nfc.action.NDEF_DISCOVERED+category:name:android.intent.category.DEFAULT+data:mimeType:text/plain
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:36:13-40:29
+action#android.nfc.action.NDEF_DISCOVERED
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:37:17-77
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:37:25-74
+category#android.intent.category.DEFAULT
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:38:17-76
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:38:27-73
+data
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:39:17-55
+	android:mimeType
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:39:23-52
+intent-filter#action:name:androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:43:13-45:29
+action#androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:44:17-92
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:44:25-89
+activity-alias#com.example.shoetracker.ViewPermissionUsageActivity
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:48:9-57:26
+	android:exported
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:50:13-36
+	android:targetActivity
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:51:13-51
+	android:permission
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:52:13-80
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:49:13-55
+intent-filter#action:name:android.intent.action.VIEW_PERMISSION_USAGE+category:name:android.intent.category.HEALTH_PERMISSIONS
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:53:13-56:29
+action#android.intent.action.VIEW_PERMISSION_USAGE
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:54:17-86
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:54:25-83
+category#android.intent.category.HEALTH_PERMISSIONS
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:55:17-87
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:55:27-84
+receiver#com.example.shoetracker.widget.ShoeWidgetReceiver
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:58:9-67:20
+	android:exported
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:60:13-36
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:59:13-54
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:61:13-63:29
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:62:17-84
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:62:25-81
+meta-data#android.appwidget.provider
+ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:64:13-66:60
+	android:resource
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:66:17-57
+	android:name
+		ADDED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml:65:17-58
+uses-sdk
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+MERGED from [androidx.credentials:credentials:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\9f2c05090b7e25256d76d45db5c5ade1\transformed\jetified-credentials-1.3.0-alpha01\AndroidManifest.xml:5:5-44
+MERGED from [androidx.credentials:credentials:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\9f2c05090b7e25256d76d45db5c5ade1\transformed\jetified-credentials-1.3.0-alpha01\AndroidManifest.xml:5:5-44
+MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:21:5-44
+MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:21:5-44
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\12a1217ecf173eb1964b52edb7b74844\transformed\jetified-googleid-1.1.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\12a1217ecf173eb1964b52edb7b74844\transformed\jetified-googleid-1.1.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.material:material:1.10.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\670c71b6f360fc60fb19fd071b77d75e\transformed\material-1.10.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.10.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\670c71b6f360fc60fb19fd071b77d75e\transformed\material-1.10.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.glance:glance:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\7ee0c1ed58f506b2ffa4bc20df5f993e\transformed\jetified-glance-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\7ee0c1ed58f506b2ffa4bc20df5f993e\transformed\jetified-glance-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.glance:glance-material3:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24ef2e6964d2a8ff839e7129f0948af3\transformed\jetified-glance-material3-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance-material3:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24ef2e6964d2a8ff839e7129f0948af3\transformed\jetified-glance-material3-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3:1.1.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6c9ba5a24d4e5d42d604de4622257090\transformed\jetified-material3-1.1.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3:1.1.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6c9ba5a24d4e5d42d604de4622257090\transformed\jetified-material3-1.1.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:21:5-44
+MERGED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:21:5-44
+MERGED from [androidx.navigation:navigation-common:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\90c8c019e1418776c964d3e801257473\transformed\navigation-common-2.7.5\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\90c8c019e1418776c964d3e801257473\transformed\navigation-common-2.7.5\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1124b59147c0d9eb9eff3dcaed31d5d8\transformed\navigation-runtime-2.7.5\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1124b59147c0d9eb9eff3dcaed31d5d8\transformed\navigation-runtime-2.7.5\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bc05f466a9af80d3955e05f92747e643\transformed\navigation-common-ktx-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bc05f466a9af80d3955e05f92747e643\transformed\navigation-common-ktx-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\965556d58a9bbe64756ab0d51b5643d2\transformed\navigation-runtime-ktx-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\965556d58a9bbe64756ab0d51b5643d2\transformed\navigation-runtime-ktx-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\39752b19de01a4d59fbe659c3d1da43a\transformed\jetified-navigation-compose-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.7.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\39752b19de01a4d59fbe659c3d1da43a\transformed\jetified-navigation-compose-2.7.5\AndroidManifest.xml:5:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cbab188b707949e3a4ca78f47d8066e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cbab188b707949e3a4ca78f47d8066e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5086b29dad3c4f30cd3bac1c3a5957d7\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5086b29dad3c4f30cd3bac1c3a5957d7\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\04482c0991bf145649bba30b6d5e03e7\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\04482c0991bf145649bba30b6d5e03e7\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\71dcdde691248dc65cbe88c930be752f\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\71dcdde691248dc65cbe88c930be752f\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.gms:play-services-fido:20.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6308137ca580804b34ff1558be0341a2\transformed\jetified-play-services-fido-20.1.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-fido:20.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6308137ca580804b34ff1558be0341a2\transformed\jetified-play-services-fido-20.1.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\68fae4256a6a54f8c8f0ee22b6fd6487\transformed\jetified-play-services-auth-api-phone-18.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\68fae4256a6a54f8c8f0ee22b6fd6487\transformed\jetified-play-services-auth-api-phone-18.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\916151dcbcd541d50019880c10e98800\transformed\jetified-play-services-auth-base-18.0.4\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\916151dcbcd541d50019880c10e98800\transformed\jetified-play-services-auth-base-18.0.4\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:18:5-43
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f6642372636f8c8bebd357fcec3a7ca5\transformed\jetified-datastore-preferences-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f6642372636f8c8bebd357fcec3a7ca5\transformed\jetified-datastore-preferences-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4b4431593dedd602b5ebb9258e9c1b9e\transformed\jetified-datastore-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4b4431593dedd602b5ebb9258e9c1b9e\transformed\jetified-datastore-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\26b7617fd47dabf5dd5f5ca59eef8390\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\26b7617fd47dabf5dd5f5ca59eef8390\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6fd641f7a8af9122ba0ac8792f6e270e\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6fd641f7a8af9122ba0ac8792f6e270e\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d44493d619d3b9863be7f0f2979245e1\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d44493d619d3b9863be7f0f2979245e1\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\56c05a38d7f45b0df605e2df0da8b944\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\56c05a38d7f45b0df605e2df0da8b944\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.compose.animation:animation-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\895ddef17021cc624782e4cb3ce2f0f0\transformed\jetified-animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\895ddef17021cc624782e4cb3ce2f0f0\transformed\jetified-animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\065a39781d27e72f7ebc2b634dae5a72\transformed\jetified-material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\065a39781d27e72f7ebc2b634dae5a72\transformed\jetified-material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8321bc106ea492ccd8f286f8882d264c\transformed\jetified-material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8321bc106ea492ccd8f286f8882d264c\transformed\jetified-material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\32cb1a3a53204f66c52d84c43538a38c\transformed\jetified-animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\32cb1a3a53204f66c52d84c43538a38c\transformed\jetified-animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6929659f9d69031d3e4ca61b3bb77bd3\transformed\jetified-foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6929659f9d69031d3e4ca61b3bb77bd3\transformed\jetified-foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a4a961b5003978d626370c05948be8a1\transformed\jetified-foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a4a961b5003978d626370c05948be8a1\transformed\jetified-foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bee2a6564c4739e8e197d9211767cc0b\transformed\jetified-ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bee2a6564c4739e8e197d9211767cc0b\transformed\jetified-ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15060f52125f1e156afbaa4410a2bbfa\transformed\jetified-ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15060f52125f1e156afbaa4410a2bbfa\transformed\jetified-ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b50bb23905b86f1328bd8ae9688a60ca\transformed\jetified-ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b50bb23905b86f1328bd8ae9688a60ca\transformed\jetified-ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24fbfaaaa9a50ba3cbb1861f5a890e9d\transformed\jetified-ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\24fbfaaaa9a50ba3cbb1861f5a890e9d\transformed\jetified-ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cc37edd4087337ea19f69418c8a6974\transformed\jetified-ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2cc37edd4087337ea19f69418c8a6974\transformed\jetified-ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\feb192dc4c1e7eeb62a3a9faedbe3a7e\transformed\jetified-ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\feb192dc4c1e7eeb62a3a9faedbe3a7e\transformed\jetified-ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a05f36d5d9b0868bd836fb70075aa6d9\transformed\jetified-emoji2-views-helper-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a05f36d5d9b0868bd836fb70075aa6d9\transformed\jetified-emoji2-views-helper-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d348fa4f63316b05d464267983902da3\transformed\jetified-lifecycle-service-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d348fa4f63316b05d464267983902da3\transformed\jetified-lifecycle-service-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f5365e85efcc188a05b87546a1d2b2c5\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f5365e85efcc188a05b87546a1d2b2c5\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\31eb379d2caa2a10e78d2472cc187a0f\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\31eb379d2caa2a10e78d2472cc187a0f\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\44fb006aa7d83b5d871bbf1045635205\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\44fb006aa7d83b5d871bbf1045635205\transformed\jetified-lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ab105e9c7d352c28efc3b5ed230f691\transformed\jetified-lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ab105e9c7d352c28efc3b5ed230f691\transformed\jetified-lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\25c16d0662fa646fc7cffef6209d4d96\transformed\jetified-savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\25c16d0662fa646fc7cffef6209d4d96\transformed\jetified-savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bcddc7583d9560155f010e707d8eb6ee\transformed\jetified-savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\bcddc7583d9560155f010e707d8eb6ee\transformed\jetified-savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3b814ace801b92362b8925436d22a581\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3b814ace801b92362b8925436d22a581\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ebf64673dcd918dd430a25b159175ba3\transformed\jetified-lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ebf64673dcd918dd430a25b159175ba3\transformed\jetified-lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e08883cc4be160a683516ccf0515d956\transformed\jetified-ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e08883cc4be160a683516ccf0515d956\transformed\jetified-ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c02803fa872a8b7a87e4c85ddc6263ca\transformed\jetified-runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c02803fa872a8b7a87e4c85ddc6263ca\transformed\jetified-runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2a53511f02a18b466911dcb6d200333\transformed\jetified-runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2a53511f02a18b466911dcb6d200333\transformed\jetified-runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\888479b97d93b2e91b9454da14fe49be\transformed\jetified-play-services-tasks-18.0.1\AndroidManifest.xml:4:5-43
+MERGED from [com.google.android.gms:play-services-tasks:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\888479b97d93b2e91b9454da14fe49be\transformed\jetified-play-services-tasks-18.0.1\AndroidManifest.xml:4:5-43
+MERGED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:18:5-43
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\efrem\.gradle\caches\8.10.2\transforms\40ebd23d1186aeba9fa08f1b3b2eb518\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\efrem\.gradle\caches\8.10.2\transforms\40ebd23d1186aeba9fa08f1b3b2eb518\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\95f51556d6f9e211ac7519c727ddc524\transformed\jetified-activity-1.8.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\95f51556d6f9e211ac7519c727ddc524\transformed\jetified-activity-1.8.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5cfbc29c7ddbce15521bd591e1430553\transformed\jetified-activity-compose-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5cfbc29c7ddbce15521bd591e1430553\transformed\jetified-activity-compose-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2b40a898fd17428ae91bb94ca0bf410b\transformed\jetified-activity-ktx-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.8.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2b40a898fd17428ae91bb94ca0bf410b\transformed\jetified-activity-ktx-1.8.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d9ef924c1371be7929f8e589f61f7110\transformed\jetified-customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\d9ef924c1371be7929f8e589f61f7110\transformed\jetified-customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8944aebddcaa6c7e8ace68c8a77ee6a\transformed\jetified-core-ktx-1.12.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8944aebddcaa6c7e8ace68c8a77ee6a\transformed\jetified-core-ktx-1.12.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2654fae80ad39a8be82f4f235bb34f30\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\2654fae80ad39a8be82f4f235bb34f30\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c1358411d9255f61497c83f00a670ce5\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\c1358411d9255f61497c83f00a670ce5\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3405facc103ee3b5af96f0ac12178895\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\3405facc103ee3b5af96f0ac12178895\transformed\transition-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8e9da794b5a27d643de28188ce3041d\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b8e9da794b5a27d643de28188ce3041d\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a8159afcbc86d5dbae3ae497d2ff28ef\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a8159afcbc86d5dbae3ae497d2ff28ef\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1ef1f01348967c88f846ce978b73776d\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\1ef1f01348967c88f846ce978b73776d\transformed\recyclerview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\59c9b6876c81c7ef42d8d2109f0e21e6\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\59c9b6876c81c7ef42d8d2109f0e21e6\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cefa6dd4b1d5c925d459a41c718af52c\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cefa6dd4b1d5c925d459a41c718af52c\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e2c2fea0808b82ea518d8c6011d1a251\transformed\jetified-autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e2c2fea0808b82ea518d8c6011d1a251\transformed\jetified-autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cb428dd6918217f916a0bdbbef370804\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\cb428dd6918217f916a0bdbbef370804\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2512512d3421a6153295313d6f91829\transformed\jetified-lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f2512512d3421a6153295313d6f91829\transformed\jetified-lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\63f5f8423b1765b1cd26fac6131fa9f4\transformed\jetified-annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\63f5f8423b1765b1cd26fac6131fa9f4\transformed\jetified-annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\42bd01ba31262e8d8065a9326434f1c6\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\42bd01ba31262e8d8065a9326434f1c6\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f9aad0d60e77e9ac6bb48867543e98eb\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f9aad0d60e77e9ac6bb48867543e98eb\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a0304ab467cdd01661c3d2b32c19a0dd\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a0304ab467cdd01661c3d2b32c19a0dd\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f98119018ed253561b98c43224428b9c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\f98119018ed253561b98c43224428b9c\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\79a23cbc1c6fc1affb26de6a17fda4a9\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\79a23cbc1c6fc1affb26de6a17fda4a9\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6e1dd3d2fc35712fce18b8fbc044a6aa\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\6e1dd3d2fc35712fce18b8fbc044a6aa\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\527cd804c556726b665e1324b606e427\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\527cd804c556726b665e1324b606e427\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8c41b2cacf2cd40020980c7ccb92058b\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\8c41b2cacf2cd40020980c7ccb92058b\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e29427936dfeb01c5894d93eee7bc7de\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e29427936dfeb01c5894d93eee7bc7de\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\072726364a7f0fce50c96fa327ba437c\transformed\sqlite-framework-2.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite-framework:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\072726364a7f0fce50c96fa327ba437c\transformed\sqlite-framework-2.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a15f99f7a0634b7b7b530d929ae1b204\transformed\sqlite-2.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite:2.1.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\a15f99f7a0634b7b7b530d929ae1b204\transformed\sqlite-2.1.0\AndroidManifest.xml:20:5-22:41
+	android:targetSdkVersion
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\efrem\Documents\antigravity\bold-turing\app\src\main\AndroidManifest.xml
+service#androidx.credentials.playservices.CredentialProviderMetadataHolder
+ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:24:9-32:19
+	android:enabled
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:26:13-35
+	android:exported
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:28:13-60
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:25:13-94
+meta-data#androidx.credentials.CREDENTIAL_PROVIDER_KEY
+ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:29:13-31:104
+	android:value
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:31:17-101
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:30:17-76
+activity#androidx.credentials.playservices.HiddenActivity
+ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:34:9-41:20
+	android:fitsSystemWindows
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:39:13-45
+	android:enabled
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:38:13-37
+	android:configChanges
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:36:13-87
+	android:theme
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:40:13-48
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.3.0-alpha01] C:\Users\efrem\.gradle\caches\8.10.2\transforms\329a77dacb27a4d2e8412edc136f17f7\transformed\jetified-credentials-play-services-auth-1.3.0-alpha01\AndroidManifest.xml:35:13-76
+activity#androidx.glance.appwidget.action.ActionTrampolineActivity
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:23:9-27:40
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:25:13-35
+	android:excludeFromRecents
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:26:13-46
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:24:13-85
+activity#androidx.glance.appwidget.action.InvisibleActionTrampolineActivity
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:28:9-35:81
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:30:13-35
+	android:launchMode
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:32:13-48
+	android:noHistory
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:33:13-37
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:31:13-37
+	android:theme
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:35:13-78
+	android:taskAffinity
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:34:13-91
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:29:13-94
+receiver#androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:37:9-40:40
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:39:13-35
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:40:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:38:13-92
+receiver#androidx.glance.appwidget.MyPackageReplacedReceiver
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:41:9-48:20
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:43:13-35
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:44:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:42:13-79
+intent-filter#action:name:android.intent.action.MY_PACKAGE_REPLACED
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:45:13-47:29
+action#android.intent.action.MY_PACKAGE_REPLACED
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:46:17-84
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:46:25-81
+service#androidx.glance.appwidget.GlanceRemoteViewsService
+ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:50:9-53:72
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:52:13-36
+	android:permission
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:53:13-69
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\0ed9a38a0019944814ed5d0122fb42e6\transformed\jetified-glance-appwidget-1.0.0\AndroidManifest.xml:51:13-78
+service#androidx.health.platform.client.impl.sdkservice.HealthDataSdkService
+ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:24:9-32:19
+	android:enabled
+		ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:26:13-35
+	android:exported
+		ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:27:13-36
+	tools:ignore
+		ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:28:13-43
+	android:name
+		ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:25:13-96
+intent-filter#action:name:androidx.health.platform.client.ACTION_BIND_SDK_SERVICE
+ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:29:13-31:29
+action#androidx.health.platform.client.ACTION_BIND_SDK_SERVICE
+ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:30:17-98
+	android:name
+		ADDED from [androidx.health.connect:connect-client:1.1.0-alpha06] C:\Users\efrem\.gradle\caches\8.10.2\transforms\5b61ac27fcb04e9caf04784d4a4ba1ff\transformed\jetified-connect-client-1.1.0-alpha06\AndroidManifest.xml:30:25-95
+activity#com.google.android.gms.auth.api.signin.internal.SignInHubActivity
+ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
+	android:excludeFromRecents
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
+	android:exported
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
+	android:theme
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
+	android:name
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
+service#com.google.android.gms.auth.api.signin.RevocationBoundService
+ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
+	android:exported
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
+	android:visibleToInstantApps
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
+	android:permission
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
+	android:name
+		ADDED from [com.google.android.gms:play-services-auth:20.7.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e4adf83ebb3c8b3597c69daf0e977707\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.0.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\35a97e953f85c091fc6b5110e640fae2\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:25:5-68
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:25:22-65
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:26:5-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:26:22-76
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:5-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:22-78
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:28:5-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:28:22-74
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:31:9-39:20
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\15a10d23b3a3be3cfb151801fc038549\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:35:13-31
+	android:authorities
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:33:13-68
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:32:13-67
+meta-data#androidx.work.WorkManagerInitializer
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:36:13-38:52
+	android:value
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:38:17-49
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:37:17-68
+service#androidx.work.impl.background.systemalarm.SystemAlarmService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:41:9-46:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:44:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:45:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:46:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:43:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:42:13-88
+service#androidx.work.impl.background.systemjob.SystemJobService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:47:9-53:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:50:13-70
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:51:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:52:13-69
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:53:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:49:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:48:13-84
+service#androidx.work.impl.foreground.SystemForegroundService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:54:9-59:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:57:13-77
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:58:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:59:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:56:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:55:13-81
+receiver#androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:61:9-66:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:64:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:65:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:66:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:63:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:62:13-88
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:67:9-77:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:70:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:71:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:72:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:69:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:68:13-106
+intent-filter#action:name:android.intent.action.ACTION_POWER_CONNECTED+action:name:android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:73:13-76:29
+action#android.intent.action.ACTION_POWER_CONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:17-87
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:25-84
+action#android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:17-90
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:25-87
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:78:9-88:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:81:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:82:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:83:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:80:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:79:13-104
+intent-filter#action:name:android.intent.action.BATTERY_LOW+action:name:android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:84:13-87:29
+action#android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:17-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:25-74
+action#android.intent.action.BATTERY_LOW
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:17-76
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:25-73
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:89:9-99:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:92:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:93:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:94:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:91:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:90:13-104
+intent-filter#action:name:android.intent.action.DEVICE_STORAGE_LOW+action:name:android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:95:13-98:29
+action#android.intent.action.DEVICE_STORAGE_LOW
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:17-83
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:25-80
+action#android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:17-82
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:25-79
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:100:9-109:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:103:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:104:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:105:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:102:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:101:13-103
+intent-filter#action:name:android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:106:13-108:29
+action#android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:25-76
+receiver#androidx.work.impl.background.systemalarm.RescheduleReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:110:9-121:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:113:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:114:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:115:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:112:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:111:13-88
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:116:13-120:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:25-76
+action#android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:17-73
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:25-70
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:17-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:25-78
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:122:9-131:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:125:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:126:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:127:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:124:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:123:13-99
+intent-filter#action:name:androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:128:13-130:29
+action#androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:17-98
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:25-95
+receiver#androidx.work.impl.diagnostics.DiagnosticsReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:132:9-142:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:135:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:136:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:137:13-57
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:138:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:134:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:133:13-78
+intent-filter#action:name:androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:139:13-141:29
+action#androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:17-88
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\efrem\.gradle\caches\8.10.2\transforms\4ad206deb04668361d3aecd654329731\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:25-85
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\ff99d16f37e4c17516abe62ed8766a83\transformed\jetified-emoji2-1.4.0\AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\efrem\.gradle\caches\8.10.2\transforms\28218fb1adba53cdccad293752d5153c\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:21:9-23:69
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:23:13-66
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.2.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\790f0b3d183284ebbaf179e70c0d1fa1\transformed\jetified-play-services-basement-18.2.0\AndroidManifest.xml:22:13-58
+service#androidx.core.widget.RemoteViewsCompatService
+ADDED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:24:9-27:63
+	tools:ignore
+		ADDED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:27:13-60
+	android:permission
+		ADDED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:26:13-69
+	android:name
+		ADDED from [androidx.core:core-remoteviews:1.0.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\add3860d80c6cd6138e2dc7d7f003567\transformed\jetified-core-remoteviews-1.0.0\AndroidManifest.xml:25:13-73
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+permission#com.example.shoetracker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+uses-permission#com.example.shoetracker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.12.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\fdefd4abad7c4a177b3d4e8f52aa1f80\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:25:9-28:40
+	android:exported
+		ADDED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:28:13-37
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:27:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime:2.2.5] C:\Users\efrem\.gradle\caches\8.10.2\transforms\b723eb1bd9d8146bb8c54dac4519600d\transformed\room-runtime-2.2.5\AndroidManifest.xml:26:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\efrem\.gradle\caches\8.10.2\transforms\e8c5d15870c316f5127120a71b2251fe\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
