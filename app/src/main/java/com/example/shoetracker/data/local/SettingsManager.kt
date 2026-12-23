@@ -21,6 +21,9 @@ class SettingsManager(context: Context) {
         private const val KEY_ENABLE_STEP_TRACKING = "enable_step_tracking"
         private const val KEY_TRACKING_SOURCE = "tracking_source"
         private const val KEY_STRIDE_LENGTH_METERS = "stride_length_meters"
+        private const val KEY_RUN_STRIDE_LENGTH_METERS = "run_stride_length_meters"
+        private const val KEY_STRIDE_SOURCE_LABEL = "stride_source_label"
+        private const val KEY_STRIDE_IS_MANUAL = "stride_is_manual"
         private const val KEY_USE_DYNAMIC_COLOR = "use_dynamic_color"
         private const val KEY_INSTANT_NFC_TOGGLE = "instant_nfc_toggle"
         private const val KEY_GITHUB_REPO = "github_repo"
@@ -39,6 +42,11 @@ class SettingsManager(context: Context) {
         const val DEFAULT_STRIDE_LENGTH_METERS = 0.76f
         const val MIN_STRIDE_LENGTH_METERS = 0.3f
         const val MAX_STRIDE_LENGTH_METERS = 2.0f
+        const val DEFAULT_RUN_STRIDE_LENGTH_METERS = 1.05f
+        const val MIN_RUN_STRIDE_METERS = 0.5f
+        const val MAX_RUN_STRIDE_METERS = 2.0f
+        const val STRIDE_SOURCE_DEFAULT = "Default"
+        const val STRIDE_SOURCE_MANUAL = "Manual"
 
         private const val KM_TO_MI = 0.621371
     }
@@ -73,6 +81,20 @@ class SettingsManager(context: Context) {
             .coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
     )
     val strideLengthMeters: StateFlow<Float> = _strideLengthMeters.asStateFlow()
+
+    private val _runStrideLengthMeters = MutableStateFlow(
+        prefs.getFloat(KEY_RUN_STRIDE_LENGTH_METERS, DEFAULT_RUN_STRIDE_LENGTH_METERS)
+            .coerceIn(MIN_RUN_STRIDE_METERS, MAX_RUN_STRIDE_METERS)
+    )
+    val runStrideLengthMeters: StateFlow<Float> = _runStrideLengthMeters.asStateFlow()
+
+    private val _strideSourceLabel = MutableStateFlow(
+        prefs.getString(KEY_STRIDE_SOURCE_LABEL, STRIDE_SOURCE_DEFAULT) ?: STRIDE_SOURCE_DEFAULT
+    )
+    val strideSourceLabel: StateFlow<String> = _strideSourceLabel.asStateFlow()
+
+    private val _isStrideManual = MutableStateFlow(prefs.getBoolean(KEY_STRIDE_IS_MANUAL, false))
+    val isStrideManual: StateFlow<Boolean> = _isStrideManual.asStateFlow()
 
     private val _useDynamicColor = MutableStateFlow(prefs.getBoolean(KEY_USE_DYNAMIC_COLOR, false))
     val useDynamicColor: StateFlow<Boolean> = _useDynamicColor.asStateFlow()
@@ -127,9 +149,45 @@ class SettingsManager(context: Context) {
     }
 
     fun setStrideLengthMeters(meters: Float) {
-        val clamped = meters.coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
-        prefs.edit().putFloat(KEY_STRIDE_LENGTH_METERS, clamped).apply()
-        _strideLengthMeters.value = clamped
+        setManualStride(meters)
+    }
+
+    fun setManualStride(
+        walkMeters: Float,
+        runMeters: Float? = null,
+        sourceLabel: String = STRIDE_SOURCE_MANUAL
+    ) {
+        val clampedWalk = walkMeters.coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
+        val clampedRun = (runMeters ?: _runStrideLengthMeters.value).coerceIn(MIN_RUN_STRIDE_METERS, MAX_RUN_STRIDE_METERS)
+        prefs.edit()
+            .putFloat(KEY_STRIDE_LENGTH_METERS, clampedWalk)
+            .putFloat(KEY_RUN_STRIDE_LENGTH_METERS, clampedRun)
+            .putString(KEY_STRIDE_SOURCE_LABEL, sourceLabel)
+            .putBoolean(KEY_STRIDE_IS_MANUAL, true)
+            .apply()
+        _strideLengthMeters.value = clampedWalk
+        _runStrideLengthMeters.value = clampedRun
+        _strideSourceLabel.value = sourceLabel
+        _isStrideManual.value = true
+    }
+
+    fun setCalibratedStride(
+        walkMeters: Float,
+        runMeters: Float?,
+        sourceLabel: String
+    ) {
+        val clampedWalk = walkMeters.coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
+        val clampedRun = (runMeters ?: _runStrideLengthMeters.value).coerceIn(MIN_RUN_STRIDE_METERS, MAX_RUN_STRIDE_METERS)
+        prefs.edit()
+            .putFloat(KEY_STRIDE_LENGTH_METERS, clampedWalk)
+            .putFloat(KEY_RUN_STRIDE_LENGTH_METERS, clampedRun)
+            .putString(KEY_STRIDE_SOURCE_LABEL, sourceLabel)
+            .putBoolean(KEY_STRIDE_IS_MANUAL, false)
+            .apply()
+        _strideLengthMeters.value = clampedWalk
+        _runStrideLengthMeters.value = clampedRun
+        _strideSourceLabel.value = sourceLabel
+        _isStrideManual.value = false
     }
 
     fun setUseDynamicColor(enabled: Boolean) {

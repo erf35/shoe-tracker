@@ -73,12 +73,14 @@ fun SyncScreen(
     snackbarMessage: String?,
     onClearSnackbar: () -> Unit,
     onNavigateToAddShoe: () -> Unit,
+    onNavigateToImport: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onToggleShoeState: (String) -> Unit,
     onUpdateShoe: (String, String, Long, Double, Long) -> Unit,
     onDeleteShoe: (String) -> Unit,
     onStartNfcPairing: (ShoeRecord) -> Unit,
     onCancelNfcPairing: () -> Unit,
+    onImportForShoe: (String) -> Unit,
     onMoveShoeByIndex: (Int, Int) -> Unit,
     onSyncLedger: () -> Unit,
     onManualSyncNow: () -> Unit,
@@ -140,6 +142,9 @@ fun SyncScreen(
                     )
                 },
                 actions = {
+                    TextButton(onClick = onNavigateToImport) {
+                        Text("Import", fontWeight = FontWeight.Bold)
+                    }
                     IconButton(onClick = onManualSyncNow) {
                         Icon(Icons.Default.Refresh, contentDescription = "Sync now")
                     }
@@ -308,6 +313,10 @@ fun SyncScreen(
             onPairNfc = {
                 shoeToEdit = null
                 onStartNfcPairing(editing)
+            },
+            onImportForShoe = {
+                shoeToEdit = null
+                onImportForShoe(editing.shoeId)
             },
             onRequestDelete = {
                 shoeToEdit = null

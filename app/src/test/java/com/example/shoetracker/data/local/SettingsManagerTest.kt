@@ -95,6 +95,20 @@ class SettingsManagerTest {
 
         settingsManager.setStrideLengthMeters(0.82f)
         assertEquals(0.82f, settingsManager.strideLengthMeters.value, 0.0001f)
+        assertTrue(settingsManager.isStrideManual.value)
+        assertEquals(SettingsManager.STRIDE_SOURCE_MANUAL, settingsManager.strideSourceLabel.value)
+
+        settingsManager.setCalibratedStride(0.74f, 1.08f, "Auto • Health Connect 30d")
+        assertEquals(0.74f, settingsManager.strideLengthMeters.value, 0.0001f)
+        assertEquals(1.08f, settingsManager.runStrideLengthMeters.value, 0.0001f)
+        assertFalse(settingsManager.isStrideManual.value)
+        assertEquals("Auto • Health Connect 30d", settingsManager.strideSourceLabel.value)
+
+        settingsManager.setManualStride(0.79f, 1.12f, "Estimated from height (180 cm)")
+        assertEquals(0.79f, settingsManager.strideLengthMeters.value, 0.0001f)
+        assertEquals(1.12f, settingsManager.runStrideLengthMeters.value, 0.0001f)
+        assertTrue(settingsManager.isStrideManual.value)
+        assertEquals("Estimated from height (180 cm)", settingsManager.strideSourceLabel.value)
     }
 
     @Test

@@ -8,8 +8,9 @@ An Android app (Kotlin, API 34, Jetpack Compose, Jetpack Glance) to track mileag
   - Foreground Dispatch with NDEF (`text/plain`), Tag, and Tech discovery filters; writes/decodes UUID NDEF text records with `0x3F` mask and safe `finally` closing.
   - `android.hardware.nfc` marked `required="false"` in Manifest so the app installs/runs on all devices.
   - Scanning a paired tag shows a Material 3 Compose `NfcScanConfirmDialog` by default, or toggles immediately when **Instant NFC Toggle** is enabled in Settings.
-- **Hybrid Step & Distance Tracking (`HealthConnectManager.kt`, `StepSensorManager.kt`, `StepTrackingCoordinator.kt`):**
-  - **Root cause fixed:** Added `android.permission.health.READ_DISTANCE`, `READ_HEALTH_DATA_IN_BACKGROUND`, `ACTIVITY_RECOGNITION`, and `<queries>` for `com.google.android.apps.healthdata` to `AndroidManifest.xml`.
+- **Hybrid Step & Distance Tracking (`HealthConnectManager.kt`, `StepSensorManager.kt`, `StepTrackingCoordinator.kt`, `StrideEstimator.kt`):**
+  - **Root cause fixed:** Added `android.permission.health.READ_DISTANCE`, `READ_HEALTH_DATA_IN_BACKGROUND`, `READ_HEIGHT`, `ACTIVITY_RECOGNITION`, and `<queries>` for `com.google.android.apps.healthdata` to `AndroidManifest.xml`.
+  - `StrideEstimator`: 4-tier automatic walking/running stride calibration (Health Connect measured workouts -> Health Connect 30d totals -> Health Connect `HeightRecord` -> local shoe ledger), plus flat-route calibration (`StrideCalibrationDialog.kt`: known distance in `m`/`km`/`mi`, Maps KML/GPX/TCX import including `<gx:coord>`, optional live hardware step counter test, and height estimator).
   - `HealthConnectManager`: handles partial permission grants (returns steps even if distance permission isn't granted), exposes SDK availability/update status, and opens Health Connect settings/Play Store.
   - `StepSensorManager`: hardware `Sensor.TYPE_STEP_COUNTER` one-shot reader with persistent per-shoe baseline and reboot-reset handling.
   - `StepTrackingCoordinator`: single shared engine used by both `ShoeViewModel` and `ToggleShoeAction` (widget). Supports `Auto` (Health Connect primary + phone sensor fallback), `Health Connect`, and `Phone Sensor` modes with configurable stride length for distance estimation.
@@ -34,8 +35,12 @@ An Android app (Kotlin, API 34, Jetpack Compose, Jetpack Glance) to track mileag
 - **Home Screen Widget (`ShoeWidget.kt`, `ToggleShoeAction.kt`):**
   - Day/night Glance `ColorProvider`, rounded corners, `LIVE` badge, respects `distanceUnit` and `enableStepTracking`.
   - `ToggleShoeAction` delegates directly to `StepTrackingCoordinator` so widget toggles share sensor fallback, notifications, and error handling.
+- **Walk/Run Activity & Route Importer (`RouteFileParser.kt`, `ImportHistoryManager.kt`, `ImportViewModel.kt`, `ImportActivityScreen.kt`, `ImportDialogs.kt`):**
+  - Imports **GPX / TCX / KML** route files via SAF picker AND Android `ACTION_VIEW` / `ACTION_SEND` intents (multi-segment GPX Haversine distance, `<rtept>` fallback, TCX `<DistanceMeters>` with coordinate fallback, KML `lon,lat` order).
+  - Imports past **Health Connect workouts** (`ExerciseSessionRecord` using `READ_EXERCISE` + aggregated `StepsRecord`/`DistanceRecord`) with `30d`/`90d` and `Walk & Run`/`All` filters plus **"Select multiple"** batch mode.
+  - Editable preview dialog with target shoe selector, Walk/Run/Saved stride preset chips, duplicate warnings (SHA-256 content hash for files, `hc:<sessionId>` for workouts), and Recent Imports list with one-tap **Undo**.
 - **Unit Testing Suite (`src/test/java/`):**
-  - `ShoeRecordTest.kt`, `LocalDataManagerTest.kt`, `SettingsManagerTest.kt`, `StepTrackingCoordinatorTest.kt`, `GitHubUpdateManagerTest.kt`.
+  - `ShoeRecordTest.kt`, `LocalDataManagerTest.kt`, `SettingsManagerTest.kt`, `StepTrackingCoordinatorTest.kt`, `StrideEstimatorTest.kt`, `GitHubUpdateManagerTest.kt`, `RouteFileParserTest.kt`, `ImportHistoryManagerTest.kt`.
 
 ### Build & Tooling
 - **AGP:** `8.13.2`, **Kotlin:** `1.9.0`, **Compile/Target SDK:** `34`, **Min SDK:** `26`.

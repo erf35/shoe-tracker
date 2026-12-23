@@ -66,9 +66,13 @@ bold-turing/
             │   ├── auth/AuthManager.kt
             │   ├── drive/DriveManager.kt
             │   ├── health/
-            │   │   ├── HealthConnectManager.kt    # Partial-grant HC reads & status/settings intent
+            │   │   ├── HealthConnectManager.kt    # Partial-grant HC reads, workouts, height & intent
             │   │   ├── StepSensorManager.kt       # Hardware TYPE_STEP_COUNTER & baseline storage
-            │   │   └── StepTrackingCoordinator.kt # Unified toggle/live-stats/diagnostics engine
+            │   │   ├── StepTrackingCoordinator.kt # Unified toggle/live-stats/diagnostics engine
+            │   │   └── StrideEstimator.kt         # 4-tier auto walk/run stride calibration
+            │   ├── importer/
+            │   │   ├── RouteFileParser.kt         # GPX/TCX/KML XML parser, Haversine & SHA-256
+            │   │   └── ImportHistoryManager.kt    # Duplicate tracking & undo history
             │   ├── local/
             │   │   ├── LocalDataManager.kt
             │   │   └── SettingsManager.kt         # Units, theme, source, stride, NFC, GitHub repo
@@ -78,12 +82,16 @@ bold-turing/
             │   └── update/GitHubUpdateManager.kt  # GitHub Releases check, APK download & install
             ├── ui/
             │   ├── ShoeViewModel.kt               # StateFlows, offline-first auth, sync, updates
+            │   ├── ImportViewModel.kt             # Route parsing, HC workout browser, batch state
             │   ├── components/
             │   │   ├── ActiveShoeHeroCard.kt      # Pulsing live tracking hero card
+            │   │   ├── ImportDialogs.kt           # Editable import preview & batch confirm dialogs
             │   │   ├── ShoeCard.kt                # Reorderable M3 card with progress ring
-            │   │   └── ShoeDialogs.kt             # Edit, Delete, NFC Confirm, Update dialogs
+            │   │   ├── ShoeDialogs.kt             # Edit, Delete, NFC Confirm, Update dialogs
+            │   │   └── StrideCalibrationDialog.kt # Flat-route, Maps file, live sensor & height cal
             │   ├── screens/
             │   │   ├── SyncScreen.kt
+            │   │   ├── ImportActivityScreen.kt    # Route picker, HC workouts & Recent Imports
             │   │   ├── AddShoeScreen.kt
             │   │   ├── SettingsScreen.kt
             │   │   └── SettingsComponents.kt      # Cards, rows, diagnostic pills, segmented control
@@ -96,6 +104,9 @@ bold-turing/
                 └── ToggleShoeAction.kt            # Delegates to StepTrackingCoordinator
     └── src/test/java/com/example/shoetracker/
         ├── data/health/StepTrackingCoordinatorTest.kt
+        ├── data/health/StrideEstimatorTest.kt
+        ├── data/importer/ImportHistoryManagerTest.kt
+        ├── data/importer/RouteFileParserTest.kt
         ├── data/local/FakeSharedPreferences.kt
         ├── data/local/LocalDataManagerTest.kt
         ├── data/local/SettingsManagerTest.kt

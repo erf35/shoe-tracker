@@ -44,6 +44,7 @@ fun EditShoeDialog(
     onDismiss: () -> Unit,
     onSave: (name: String, steps: Long, distanceKm: Double, stepGoal: Long) -> Unit,
     onPairNfc: () -> Unit,
+    onImportForShoe: () -> Unit,
     onRequestDelete: () -> Unit
 ) {
     val kmToMi = 0.621371
@@ -103,6 +104,13 @@ fun EditShoeDialog(
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
+                OutlinedButton(
+                    onClick = onImportForShoe,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Import Walk / Run")
+                }
+                Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = onPairNfc,
                     modifier = Modifier.fillMaxWidth()

@@ -45,8 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoetracker.BuildConfig
 import com.example.shoetracker.data.health.TrackingDiagnostics
+import com.example.shoetracker.data.importer.ParsedActivity
 import com.example.shoetracker.data.local.SettingsManager
 import com.example.shoetracker.data.update.UpdateState
+import com.example.shoetracker.ui.components.StrideCalibrationDialog
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -59,6 +61,10 @@ fun SettingsScreen(
     enableStepTracking: Boolean,
     trackingSource: String,
     strideLengthMeters: Float,
+    runStrideLengthMeters: Float,
+    strideSourceLabel: String,
+    calibratedFlatRoute: ParsedActivity?,
+    canUseStepSensor: Boolean,
     trackingDiagnostics: TrackingDiagnostics,
     instantNfcToggle: Boolean,
     useDynamicColor: Boolean,
@@ -75,7 +81,11 @@ fun SettingsScreen(
     onDefaultStepGoalChanged: (Long) -> Unit,
     onEnableStepTrackingChanged: (Boolean) -> Unit,
     onTrackingSourceChanged: (String) -> Unit,
-    onStrideLengthChanged: (Float) -> Unit,
+    onSaveManualStride: (walkMeters: Float, runMeters: Float, sourceLabel: String) -> Unit,
+    onAutoCalibrateStride: () -> Unit,
+    onPickFlatRouteForCalibration: () -> Unit,
+    onClearFlatRouteForCalibration: () -> Unit,
+    onReadLiveSensorSteps: suspend () -> Long?,
     onInstantNfcToggleChanged: (Boolean) -> Unit,
     onGithubRepoChanged: (String) -> Unit,
     onCheckForUpdates: () -> Unit,
@@ -185,8 +195,14 @@ fun SettingsScreen(
                         }
                     }
                     Divider()
-                    SettingsRow("Stride Length", "${String.format(Locale.US, "%.2f", strideLengthMeters)} m (used for sensor / est. distance)") {
-                        OutlinedButton(onClick = { showStrideDialog = true }) { Text("Edit") }
+                    SettingsRow(
+                        "Stride Length",
+                        "${String.format(Locale.US, "%.2f", strideLengthMeters)}m walk • ${String.format(Locale.US, "%.2f", runStrideLengthMeters)}m run ($strideSourceLabel)"
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedButton(onClick = onAutoCalibrateStride) { Text("Auto") }
+                            OutlinedButton(onClick = { showStrideDialog = true }) { Text("Edit") }
+                        }
                     }
                     Divider()
                     SettingsRow("Default Shoe Lifespan", "${NumberFormat.getIntegerInstance().format(defaultStepGoal)} steps") {
@@ -297,18 +313,17 @@ fun SettingsScreen(
     }
 
     if (showStrideDialog) {
-        var input by remember { mutableStateOf(String.format(Locale.US, "%.2f", strideLengthMeters)) }
-        AlertDialog(
-            onDismissRequest = { showStrideDialog = false },
-            title = { Text("Stride Length (meters)") },
-            text = { OutlinedTextField(value = input, onValueChange = { if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*$"))) input = it }, label = { Text("e.g. 0.76") }, singleLine = true) },
-            confirmButton = {
-                TextButton(onClick = {
-                    input.toFloatOrNull()?.let(onStrideLengthChanged)
-                    showStrideDialog = false
-                }) { Text("Save") }
-            },
-            dismissButton = { TextButton(onClick = { showStrideDialog = false }) { Text("Cancel") } }
+        StrideCalibrationDialog(
+            currentWalkStride = strideLengthMeters,
+            currentRunStride = runStrideLengthMeters,
+            strideSourceLabel = strideSourceLabel,
+            calibratedFlatRoute = calibratedFlatRoute,
+            canUseStepSensor = canUseStepSensor,
+            onReadLiveSensorSteps = onReadLiveSensorSteps,
+            onPickFlatRouteFile = onPickFlatRouteForCalibration,
+            onClearFlatRoute = onClearFlatRouteForCalibration,
+            onSaveStride = onSaveManualStride,
+            onDismiss = { showStrideDialog = false }
         )
     }
 
