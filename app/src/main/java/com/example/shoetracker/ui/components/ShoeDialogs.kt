@@ -1,6 +1,9 @@
 package com.example.shoetracker.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,6 +17,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -36,15 +41,18 @@ import com.example.shoetracker.data.update.GitHubReleaseInfo
 import com.example.shoetracker.data.update.UpdateState
 import java.util.Locale
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun EditShoeDialog(
     shoe: ShoeRecord,
+    availableCategories: List<String>,
     distanceUnit: String,
     enableStepTracking: Boolean,
     onDismiss: () -> Unit,
-    onSave: (name: String, steps: Long, distanceKm: Double, stepGoal: Long) -> Unit,
+    onSave: (name: String, steps: Long, distanceKm: Double, stepGoal: Long, category: String) -> Unit,
     onPairNfc: () -> Unit,
     onImportForShoe: () -> Unit,
+    onViewSessions: () -> Unit,
     onRequestDelete: () -> Unit
 ) {
     val kmToMi = 0.621371
@@ -55,11 +63,15 @@ fun EditShoeDialog(
     }
 
     var editName by remember(shoe.shoeId) { mutableStateOf(shoe.name) }
+    var editCategory by remember(shoe.shoeId) { mutableStateOf(shoe.effectiveCategory()) }
     var editSteps by remember(shoe.shoeId) { mutableStateOf(shoe.totalSteps.toString()) }
     var editDistance by remember(shoe.shoeId) {
         mutableStateOf(String.format(Locale.US, "%.2f", initialDisplayDist))
     }
     var editGoal by remember(shoe.shoeId) { mutableStateOf(shoe.stepGoal.toString()) }
+    val chipCategories = remember(availableCategories, shoe.category) {
+        (availableCategories + shoe.effectiveCategory()).distinctBy { it.lowercase() }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -73,6 +85,17 @@ fun EditShoeDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+                Spacer(modifier = Modifier.height(10.dp))
+                Text("Category", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    chipCategories.forEach { cat ->
+                        FilterChip(
+                            selected = editCategory.equals(cat, ignoreCase = true),
+                            onClick = { editCategory = cat },
+                            label = { Text(cat) }
+                        )
+                    }
+                }
                 if (enableStepTracking) {
                     Spacer(modifier = Modifier.height(10.dp))
                     OutlinedTextField(
@@ -104,6 +127,13 @@ fun EditShoeDialog(
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
+                OutlinedButton(
+                    onClick = onViewSessions,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("View Sessions")
+                }
+                Spacer(modifier = Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = onImportForShoe,
                     modifier = Modifier.fillMaxWidth()
@@ -140,7 +170,7 @@ fun EditShoeDialog(
                         else -> enteredDist
                     }
                     val goal = editGoal.toLongOrNull()?.takeIf { it > 0L } ?: shoe.stepGoal
-                    onSave(editName.trim().ifEmpty { shoe.name }, steps, distKm, goal)
+                    onSave(editName.trim().ifEmpty { shoe.name }, steps, distKm, goal, editCategory)
                 }
             ) {
                 Text("Save")

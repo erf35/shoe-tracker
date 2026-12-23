@@ -7,7 +7,10 @@ import com.example.shoetracker.data.local.LocalDataManager
 import com.example.shoetracker.data.local.SettingsManager
 import com.example.shoetracker.data.model.ShoeRecord
 import com.example.shoetracker.data.notification.TrackingNotificationManager
+import com.example.shoetracker.data.sessions.SessionHistoryManager
+import com.example.shoetracker.data.sessions.TrackingSession
 import com.example.shoetracker.widget.ShoeWidget
+import java.util.UUID
 
 data class LiveTrackingStats(
     val steps: Long = 0L,
@@ -48,6 +51,7 @@ class StepTrackingCoordinator(private val context: Context) {
     private val localDataManager = LocalDataManager(context)
     private val settingsManager = SettingsManager(context)
     private val notificationManager = TrackingNotificationManager(context)
+    private val sessionHistoryManager = SessionHistoryManager(context)
 
     companion object {
         private const val TAG = "StepTrackingCoordinator"
@@ -183,6 +187,21 @@ class StepTrackingCoordinator(private val context: Context) {
             if (stepSensorManager.getBaselineShoeId() == shoeId) {
                 stepSensorManager.clearBaseline()
             }
+            if (targetShoe.lastSyncTimestamp > 0L) {
+                sessionHistoryManager.addSession(
+                    TrackingSession(
+                        sessionId = UUID.randomUUID().toString(),
+                        shoeId = targetShoe.shoeId,
+                        shoeName = targetShoe.name,
+                        shoeCategory = targetShoe.effectiveCategory(),
+                        startTimeMs = targetShoe.lastSyncTimestamp,
+                        endTimeMs = now,
+                        steps = stepsAdded,
+                        distanceKm = distanceAddedKm,
+                        source = stats.sourceLabel
+                    )
+                )
+            }
             if (stats.sourceLabel == LABEL_NO_SOURCE) {
                 warning = "No step tracking permission granted. Grant Health Connect or Activity Recognition permission."
             }
@@ -198,6 +217,21 @@ class StepTrackingCoordinator(private val context: Context) {
                     isActive = false,
                     lastSyncTimestamp = now
                 )
+                if (activeShoe.lastSyncTimestamp > 0L) {
+                    sessionHistoryManager.addSession(
+                        TrackingSession(
+                            sessionId = UUID.randomUUID().toString(),
+                            shoeId = activeShoe.shoeId,
+                            shoeName = activeShoe.name,
+                            shoeCategory = activeShoe.effectiveCategory(),
+                            startTimeMs = activeShoe.lastSyncTimestamp,
+                            endTimeMs = now,
+                            steps = activeStats.steps,
+                            distanceKm = activeStats.distanceKm,
+                            source = activeStats.sourceLabel
+                        )
+                    )
+                }
             }
 
             updatedTarget = targetShoe.copy(isActive = true, lastSyncTimestamp = now)

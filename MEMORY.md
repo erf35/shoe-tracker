@@ -39,8 +39,15 @@ An Android app (Kotlin, API 34, Jetpack Compose, Jetpack Glance) to track mileag
   - Imports **GPX / TCX / KML** route files via SAF picker AND Android `ACTION_VIEW` / `ACTION_SEND` intents (multi-segment GPX Haversine distance, `<rtept>` fallback, TCX `<DistanceMeters>` with coordinate fallback, KML `lon,lat` order).
   - Imports past **Health Connect workouts** (`ExerciseSessionRecord` using `READ_EXERCISE` + aggregated `StepsRecord`/`DistanceRecord`) with `30d`/`90d` and `Walk & Run`/`All` filters plus **"Select multiple"** batch mode.
   - Editable preview dialog with target shoe selector, Walk/Run/Saved stride preset chips, duplicate warnings (SHA-256 content hash for files, `hc:<sessionId>` for workouts), and Recent Imports list with one-tap **Undo**.
+- **Shoe Categories, Sorting & Session History (`ShoeRecord.kt`, `ShoeSorter`, `SessionHistoryManager.kt`, `SessionsViewModel.kt`, `SessionsScreen.kt`, `CollectionFilterBar.kt`, `CsvExporter.kt`):**
+  - `ShoeRecord.category: String? = null` (legacy JSON defaults safely to `"General"` via `effectiveCategory()`), customizable in `AddShoeScreen`, `EditShoeDialog`, and managed in **Settings → Shoes → Manage Categories**; included in CSV export (`CsvExporter.kt`).
+  - `SyncScreen` adds category filter chips and persistent sort order (`Manual`, `Name A–Z`, `Most Steps`, `Most Distance`, `Most Worn %`, `Recently Used`). Drag-to-reorder stays enabled only in `Manual` + unfiltered view.
+  - `SessionHistoryManager` logs every stopped tracking session (App/NFC/Widget) and imported walk/run activity; `SessionsScreen` shows summary stats, shoe/category filters, and delete (with optional subtract from shoe totals).
+- **Categorized Settings, Bug Report & Feedback (`SettingsScreen.kt`, `SettingsDialogs.kt`, `FeedbackHelper.kt`):**
+  - Options grouped under a filterable category bar (`All`, `Tracking`, `Shoes`, `Appearance`, `Sync & Data`, `Support`).
+  - **Report a Bug** and **Send Feedback** dialogs include privacy-safe app/tracking diagnostics (no emails/PII), **Open on GitHub** pre-filled issues (`bug`/`enhancement`), and **Copy Report**.
 - **Unit Testing Suite (`src/test/java/`):**
-  - `ShoeRecordTest.kt`, `LocalDataManagerTest.kt`, `SettingsManagerTest.kt`, `StepTrackingCoordinatorTest.kt`, `StrideEstimatorTest.kt`, `GitHubUpdateManagerTest.kt`, `RouteFileParserTest.kt`, `ImportHistoryManagerTest.kt`.
+  - `ShoeRecordTest.kt`, `LocalDataManagerTest.kt`, `SettingsManagerTest.kt`, `StepTrackingCoordinatorTest.kt`, `StrideEstimatorTest.kt`, `GitHubUpdateManagerTest.kt`, `FeedbackHelperTest.kt`, `RouteFileParserTest.kt`, `ImportHistoryManagerTest.kt`, `SessionHistoryManagerTest.kt`.
 
 ### Build & Tooling
 - **AGP:** `8.13.2`, **Kotlin:** `1.9.0`, **Compile/Target SDK:** `34`, **Min SDK:** `26`.

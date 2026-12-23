@@ -119,4 +119,19 @@ class SettingsManagerTest {
         settingsManager.setGithubRepo("octocat/shoe-tracker")
         assertEquals("octocat/shoe-tracker", settingsManager.getEffectiveGithubRepo())
     }
+
+    @Test
+    fun `test shoe sort order and custom categories`() {
+        assertEquals(SettingsManager.DEFAULT_SHOE_CATEGORIES, settingsManager.shoeCategories.value)
+        settingsManager.setShoeSortOrder(com.example.shoetracker.data.model.ShoeSorter.SORT_DISTANCE_DESC)
+        assertEquals(com.example.shoetracker.data.model.ShoeSorter.SORT_DISTANCE_DESC, settingsManager.shoeSortOrder.value)
+        settingsManager.setShoeSortOrder("bogus")
+        assertEquals(com.example.shoetracker.data.model.ShoeSorter.SORT_MANUAL, settingsManager.shoeSortOrder.value)
+
+        assertTrue(settingsManager.addShoeCategory("Track"))
+        assertFalse(settingsManager.addShoeCategory("track")) // duplicate case-insensitive
+        assertTrue(settingsManager.shoeCategories.value.contains("Track"))
+        assertTrue(settingsManager.removeShoeCategory("Track"))
+        assertFalse(settingsManager.shoeCategories.value.contains("Track"))
+    }
 }

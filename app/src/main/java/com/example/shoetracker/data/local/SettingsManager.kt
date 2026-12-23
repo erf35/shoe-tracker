@@ -3,6 +3,9 @@ package com.example.shoetracker.data.local
 import android.content.Context
 import android.content.SharedPreferences
 import com.example.shoetracker.BuildConfig
+import com.example.shoetracker.data.model.ShoeSorter
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,6 +30,10 @@ class SettingsManager(context: Context) {
         private const val KEY_USE_DYNAMIC_COLOR = "use_dynamic_color"
         private const val KEY_INSTANT_NFC_TOGGLE = "instant_nfc_toggle"
         private const val KEY_GITHUB_REPO = "github_repo"
+        private const val KEY_SHOE_SORT_ORDER = "shoe_sort_order"
+        private const val KEY_SHOE_CATEGORIES = "shoe_categories"
+
+        val DEFAULT_SHOE_CATEGORIES = listOf("Running", "Walking", "Trail", "Gym", "Casual", "Hiking")
 
         const val UNIT_KM = "km"
         const val UNIT_MI = "mi"
@@ -106,6 +113,29 @@ class SettingsManager(context: Context) {
         prefs.getString(KEY_GITHUB_REPO, null) ?: BuildConfig.GITHUB_REPO
     )
     val githubRepo: StateFlow<String> = _githubRepo.asStateFlow()
+
+    private val _shoeSortOrder = MutableStateFlow(
+        prefs.getString(KEY_SHOE_SORT_ORDER, ShoeSorter.SORT_MANUAL) ?: ShoeSorter.SORT_MANUAL
+    )
+    val shoeSortOrder: StateFlow<String> = _shoeSortOrder.asStateFlow()
+
+    private val gson = Gson()
+    private val _shoeCategories = MutableStateFlow(loadCategories())
+    val shoeCategories: StateFlow<List<String>> = _shoeCategories.asStateFlow()
+
+    private fun loadCategories(): List<String> {
+        val raw = prefs.getString(KEY_SHOE_CATEGORIES, null) ?: return DEFAULT_SHOE_CATEGORIES
+        return try {
+            val type = object : TypeToken<List<String>>() {}.type
+            val parsed = gson.fromJson<List<String>>(raw, type).orEmpty()
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+                .distinctBy { it.lowercase() }
+            parsed.ifEmpty { DEFAULT_SHOE_CATEGORIES }
+        } catch (_: Exception) {
+            DEFAULT_SHOE_CATEGORIES
+        }
+    }
 
     // --- Setters ---
 
@@ -204,6 +234,40 @@ class SettingsManager(context: Context) {
         val cleaned = repo.trim()
         prefs.edit().putString(KEY_GITHUB_REPO, cleaned).apply()
         _githubRepo.value = cleaned
+    }
+
+    fun setShoeSortOrder(order: String) {
+        val valid = when (order) {
+            ShoeSorter.SORT_NAME_ASC,
+            ShoeSorter.SORT_STEPS_DESC,
+            ShoeSorter.SORT_DISTANCE_DESC,
+            ShoeSorter.SORT_WEAR_DESC,
+            ShoeSorter.SORT_RECENT -> order
+            else -> ShoeSorter.SORT_MANUAL
+        }
+        prefs.edit().putString(KEY_SHOE_SORT_ORDER, valid).apply()
+        _shoeSortOrder.value = valid
+    }
+
+    fun addShoeCategory(name: String): Boolean {
+        val cleaned = name.trim()
+        if (cleaned.isEmpty()) return false
+        val current = _shoeCategories.value
+        if (current.any { it.equals(cleaned, ignoreCase = true) }) return false
+        val updated = current + cleaned
+        prefs.edit().putString(KEY_SHOE_CATEGORIES, gson.toJson(updated)).apply()
+        _shoeCategories.value = updated
+        return true
+    }
+
+    fun removeShoeCategory(name: String): Boolean {
+        val current = _shoeCategories.value
+        if (current.size <= 1) return false
+        val updated = current.filterNot { it.equals(name.trim(), ignoreCase = true) }
+        if (updated.size == current.size) return false
+        prefs.edit().putString(KEY_SHOE_CATEGORIES, gson.toJson(updated)).apply()
+        _shoeCategories.value = updated
+        return true
     }
 
     // --- Utility ---

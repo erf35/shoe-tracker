@@ -18,10 +18,13 @@ import com.example.shoetracker.data.health.TrackingDiagnostics
 import com.example.shoetracker.data.importer.ImportHistoryManager
 import com.example.shoetracker.data.importer.ImportedActivityRecord
 import com.example.shoetracker.data.importer.ParsedActivity
+import com.example.shoetracker.data.local.CsvExporter
 import com.example.shoetracker.data.local.LocalDataManager
 import com.example.shoetracker.data.local.SettingsManager
 import com.example.shoetracker.data.model.ShoeRecord
 import com.example.shoetracker.data.notification.TrackingNotificationManager
+import com.example.shoetracker.data.sessions.SessionHistoryManager
+import com.example.shoetracker.data.sessions.TrackingSession
 import com.example.shoetracker.data.update.GitHubReleaseInfo
 import com.example.shoetracker.data.update.GitHubUpdateManager
 import com.example.shoetracker.data.update.UpdateState
@@ -69,6 +72,7 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
     val updateManager = GitHubUpdateManager(application)
     private val localDataManager = LocalDataManager(application)
     private val importHistoryManager = ImportHistoryManager(application)
+    private val sessionHistoryManager = SessionHistoryManager(application)
     private val strideEstimator = StrideEstimator(application)
     val settingsManager = SettingsManager(application)
     private val trackingNotificationManager = TrackingNotificationManager(application)
@@ -246,15 +250,17 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveNewShoe(newId: String, name: String) = persistLedgerMutation("Added $name") { ledger ->
-        ledger.add(ShoeRecord(shoeId = newId, name = name, totalSteps = 0L, totalDistance = 0.0, lastSyncTimestamp = System.currentTimeMillis(), isActive = false, stepGoal = settingsManager.defaultStepGoal.value))
+    fun saveNewShoe(newId: String, name: String, category: String = ShoeRecord.DEFAULT_CATEGORY) = persistLedgerMutation("Added $name") { ledger ->
+        ledger.add(ShoeRecord(shoeId = newId, name = name, totalSteps = 0L, totalDistance = 0.0, lastSyncTimestamp = System.currentTimeMillis(), isActive = false, stepGoal = settingsManager.defaultStepGoal.value, category = category.trim().ifBlank { ShoeRecord.DEFAULT_CATEGORY }))
         true
     }
 
-    fun updateShoe(shoeId: String, newName: String, newSteps: Long, newDistanceKm: Double, newStepGoal: Long) = persistLedgerMutation("Updated $newName") { ledger ->
+    fun updateShoe(shoeId: String, newName: String, newSteps: Long, newDistanceKm: Double, newStepGoal: Long, newCategory: String? = null) = persistLedgerMutation("Updated $newName") { ledger ->
         val idx = ledger.indexOfFirst { it.shoeId == shoeId }
         if (idx == -1) return@persistLedgerMutation false
-        ledger[idx] = ledger[idx].copy(name = newName, totalSteps = newSteps, totalDistance = newDistanceKm, stepGoal = newStepGoal)
+        val current = ledger[idx]
+        val cat = newCategory?.trim()?.ifBlank { ShoeRecord.DEFAULT_CATEGORY } ?: current.effectiveCategory()
+        ledger[idx] = current.copy(name = newName, totalSteps = newSteps, totalDistance = newDistanceKm, stepGoal = newStepGoal, category = cat)
         true
     }
 
@@ -406,37 +412,44 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
             importHistoryManager.recordImports(records)
+            sessionHistoryManager.addSessions(records.map { r ->
+                TrackingSession(r.importId, r.shoeId, r.shoeName, shoe.effectiveCategory(), r.activityTimestampMs, r.activityTimestampMs, r.stepsAdded, r.distanceKmAdded, "Import • ${r.sourceType}", r.title)
+            })
             localDataManager.saveShoesLedger(ledger)
             localDataManager.setUnsyncedChanges(true)
             _shoes.value = ledger
             refreshWidgetAndNotification()
-            val countLabel = if (activities.size == 1) activities[0].title else "${activities.size} activities"
-            _snackbarMessage.value = "Imported $countLabel to ${shoe.name}"
-            onDone()
-            syncToDriveIfEnabled(ledger)
+            _snackbarMessage.value = "Imported ${if (activities.size == 1) activities[0].title else "${activities.size} activities"} to ${shoe.name}"
+            onDone(); syncToDriveIfEnabled(ledger)
         }
     }
 
     fun undoImportedActivity(record: ImportedActivityRecord, onDone: () -> Unit = {}) {
         viewModelScope.launch {
             importHistoryManager.removeImport(record.importId) ?: return@launch
-            val ledger = _shoes.value.toMutableList()
-            val idx = ledger.indexOfFirst { it.shoeId == record.shoeId }
-            if (idx != -1) {
-                val shoe = ledger[idx]
-                ledger[idx] = shoe.copy(
-                    totalSteps = (shoe.totalSteps - record.stepsAdded).coerceAtLeast(0L),
-                    totalDistance = (shoe.totalDistance - record.distanceKmAdded).coerceAtLeast(0.0)
-                )
-                localDataManager.saveShoesLedger(ledger)
-                localDataManager.setUnsyncedChanges(true)
-                _shoes.value = ledger
-                refreshWidgetAndNotification()
-                syncToDriveIfEnabled(ledger)
-            }
-            _snackbarMessage.value = "Undid import: ${record.title}"
+            sessionHistoryManager.deleteSession(record.importId)
+            adjustShoeTotals(record.shoeId, -record.stepsAdded, -record.distanceKmAdded)
+            _snackbarMessage.value = "Undid import: ${record.title}"; onDone()
+        }
+    }
+
+    fun deleteSessionRecord(session: TrackingSession, subtractFromShoe: Boolean, onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            sessionHistoryManager.deleteSession(session.sessionId) ?: return@launch
+            if (subtractFromShoe) adjustShoeTotals(session.shoeId, -session.steps, -session.distanceKm)
+            _snackbarMessage.value = if (subtractFromShoe) "Session deleted & totals updated" else "Session deleted"
             onDone()
         }
+    }
+
+    private suspend fun adjustShoeTotals(shoeId: String, stepDelta: Long, distKmDelta: Double) {
+        val ledger = _shoes.value.toMutableList()
+        val idx = ledger.indexOfFirst { it.shoeId == shoeId }
+        if (idx == -1) return
+        val shoe = ledger[idx]
+        ledger[idx] = shoe.copy(totalSteps = (shoe.totalSteps + stepDelta).coerceAtLeast(0L), totalDistance = (shoe.totalDistance + distKmDelta).coerceAtLeast(0.0))
+        localDataManager.saveShoesLedger(ledger); localDataManager.setUnsyncedChanges(true)
+        _shoes.value = ledger; refreshWidgetAndNotification(); syncToDriveIfEnabled(ledger)
     }
 
     fun wipeAllData() {
@@ -444,39 +457,22 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
             _uiState.value = UiState.Loading
             try {
                 trackingCoordinator.stepSensorManager.clearBaseline()
-                localDataManager.clearAllLocalData()
-                importHistoryManager.clearAll()
+                localDataManager.clearAllLocalData(); importHistoryManager.clearAll(); sessionHistoryManager.clearAll()
                 try { driveManager?.clearShoesLedger() } catch (_: Exception) {}
-                _shoes.value = emptyList()
-                _activeShoeLiveStats.value = LiveTrackingStats()
-                stopLiveUpdates()
-                updateWidget()
-                trackingNotificationManager.cancelNotification()
-                _snackbarMessage.value = "All data wiped"
-                _uiState.value = UiState.Idle
-            } catch (e: Exception) {
-                _uiState.value = UiState.Error("Wipe failed: ${e.message}")
-            }
+                _shoes.value = emptyList(); _activeShoeLiveStats.value = LiveTrackingStats()
+                stopLiveUpdates(); updateWidget(); trackingNotificationManager.cancelNotification()
+                _snackbarMessage.value = "All data wiped"; _uiState.value = UiState.Idle
+            } catch (e: Exception) { _uiState.value = UiState.Error("Wipe failed: ${e.message}") }
         }
     }
 
     fun exportDataToCsv(context: Context, uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val unitLabel = settingsManager.distanceUnitLabel()
-                val sb = StringBuilder("Shoe ID,Name,Total Steps,Total Distance ($unitLabel),Last Sync Timestamp,Is Active,Step Goal\n")
-                for (shoe in _shoes.value) {
-                    val nameEscaped = shoe.name.replace("\"", "\"\"")
-                    val distance = String.format("%.3f", settingsManager.convertDistance(shoe.totalDistance))
-                    sb.append("${shoe.shoeId},\"$nameEscaped\",${shoe.totalSteps},$distance,${shoe.lastSyncTimestamp},${shoe.isActive},${shoe.stepGoal}\n")
-                }
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(sb.toString().toByteArray(Charsets.UTF_8))
-                }
+                val csv = CsvExporter.buildShoesCsv(_shoes.value, settingsManager)
+                context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) }
                 _snackbarMessage.value = "Exported shoes_export.csv"
-            } catch (e: Exception) {
-                _snackbarMessage.value = "Export failed: ${e.message}"
-            }
+            } catch (e: Exception) { _snackbarMessage.value = "Export failed: ${e.message}" }
         }
     }
 

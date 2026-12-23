@@ -74,26 +74,35 @@ bold-turing/
             │   │   ├── RouteFileParser.kt         # GPX/TCX/KML XML parser, Haversine & SHA-256
             │   │   └── ImportHistoryManager.kt    # Duplicate tracking & undo history
             │   ├── local/
+            │   │   ├── CsvExporter.kt             # Shoes CSV export including Category
             │   │   ├── LocalDataManager.kt
-            │   │   └── SettingsManager.kt         # Units, theme, source, stride, NFC, GitHub repo
-            │   ├── model/ShoeRecord.kt
+            │   │   └── SettingsManager.kt         # Units, theme, source, stride, categories, sort
+            │   ├── model/ShoeRecord.kt            # ShoeRecord (+ category) & ShoeSorter
             │   ├── nfc/NfcManager.kt
             │   ├── notification/TrackingNotificationManager.kt
-            │   └── update/GitHubUpdateManager.kt  # GitHub Releases check, APK download & install
+            │   ├── sessions/SessionHistoryManager.kt # Persisted tracking session log & summaries
+            │   └── update/
+            │       ├── FeedbackHelper.kt          # Bug/feedback markdown, diagnostics & GH URL
+            │       └── GitHubUpdateManager.kt     # GitHub Releases check, APK download & install
             ├── ui/
+            │   ├── AppNavigation.kt               # NavHost for all 5 app screens
             │   ├── ShoeViewModel.kt               # StateFlows, offline-first auth, sync, updates
             │   ├── ImportViewModel.kt             # Route parsing, HC workout browser, batch state
+            │   ├── SessionsViewModel.kt           # Session history filters & refresh
             │   ├── components/
             │   │   ├── ActiveShoeHeroCard.kt      # Pulsing live tracking hero card
+            │   │   ├── CollectionFilterBar.kt     # Category filter chips & sort dropdown
             │   │   ├── ImportDialogs.kt           # Editable import preview & batch confirm dialogs
-            │   │   ├── ShoeCard.kt                # Reorderable M3 card with progress ring
+            │   │   ├── SettingsDialogs.kt         # Bug/Feedback & Manage Categories dialogs
+            │   │   ├── ShoeCard.kt                # Reorderable M3 card with category & progress ring
             │   │   ├── ShoeDialogs.kt             # Edit, Delete, NFC Confirm, Update dialogs
             │   │   └── StrideCalibrationDialog.kt # Flat-route, Maps file, live sensor & height cal
             │   ├── screens/
             │   │   ├── SyncScreen.kt
+            │   │   ├── SessionsScreen.kt          # Session log, summary hero & filters
             │   │   ├── ImportActivityScreen.kt    # Route picker, HC workouts & Recent Imports
             │   │   ├── AddShoeScreen.kt
-            │   │   ├── SettingsScreen.kt
+            │   │   ├── SettingsScreen.kt          # Categorized options, support & updates
             │   │   └── SettingsComponents.kt      # Cards, rows, diagnostic pills, segmented control
             │   └── theme/
             │       ├── Color.kt                   # Athletic cobalt + emerald palette
@@ -111,6 +120,8 @@ bold-turing/
         ├── data/local/LocalDataManagerTest.kt
         ├── data/local/SettingsManagerTest.kt
         ├── data/model/ShoeRecordTest.kt
+        ├── data/sessions/SessionHistoryManagerTest.kt
+        ├── data/update/FeedbackHelperTest.kt
         └── data/update/GitHubUpdateManagerTest.kt
 ```
 
