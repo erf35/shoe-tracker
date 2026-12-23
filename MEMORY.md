@@ -1,59 +1,44 @@
 # Project Memory
 
 ## Project: NFC Shoe Mileage Tracker
-An Android app (Kotlin, API 34, Jetpack Compose, Jetpack Glance) to track mileage and steps of shoes using NFC tags, Health Connect, and Google Drive (App Data folder).
+An Android app (Kotlin, API 34, Jetpack Compose, Jetpack Glance) to track mileage and steps of shoes using NFC tags, Health Connect, hardware step sensor fallback, Google Drive (App Data folder), and in-app GitHub Releases updates.
 
 ### Architecture & Components
 - **NFC (`NfcManager.kt`):**
-  - Uses Foreground Dispatch with filters for NDEF (`text/plain`), Tag, and Tech discovery.
-  - Formats and writes text records (`TNF_WELL_KNOWN`, `RTD_TEXT`) containing UUIDs.
-  - Decodes NDEF status bytes using standard `0x3F` language code mask with bounds checking.
-  - Safe connection lifecycle handling (always closing tags in `finally` blocks).
-  - Uses `IntentCompat.getParcelableExtra`.
-- **Health Connect (`HealthConnectManager.kt`):**
-  - Checks SDK availability (`HealthConnectClient.getSdkStatus`).
-  - Queries `StepsRecord.COUNT_TOTAL` via `AggregateRequest` over valid time ranges.
+  - Foreground Dispatch with NDEF (`text/plain`), Tag, and Tech discovery filters; writes/decodes UUID NDEF text records with `0x3F` mask and safe `finally` closing.
+  - `android.hardware.nfc` marked `required="false"` in Manifest so the app installs/runs on all devices.
+  - Scanning a paired tag shows a Material 3 Compose `NfcScanConfirmDialog` by default, or toggles immediately when **Instant NFC Toggle** is enabled in Settings.
+- **Hybrid Step & Distance Tracking (`HealthConnectManager.kt`, `StepSensorManager.kt`, `StepTrackingCoordinator.kt`):**
+  - **Root cause fixed:** Added `android.permission.health.READ_DISTANCE`, `READ_HEALTH_DATA_IN_BACKGROUND`, `ACTIVITY_RECOGNITION`, and `<queries>` for `com.google.android.apps.healthdata` to `AndroidManifest.xml`.
+  - `HealthConnectManager`: handles partial permission grants (returns steps even if distance permission isn't granted), exposes SDK availability/update status, and opens Health Connect settings/Play Store.
+  - `StepSensorManager`: hardware `Sensor.TYPE_STEP_COUNTER` one-shot reader with persistent per-shoe baseline and reboot-reset handling.
+  - `StepTrackingCoordinator`: single shared engine used by both `ShoeViewModel` and `ToggleShoeAction` (widget). Supports `Auto` (Health Connect primary + phone sensor fallback), `Health Connect`, and `Phone Sensor` modes with configurable stride length for distance estimation.
+- **GitHub Releases Auto-Updater (`GitHubUpdateManager.kt`, `.github/workflows/release.yml`):**
+  - Default public repository configured as `erf35/shoe-tracker` (via `BuildConfig.GITHUB_REPO`, editable in Settings).
+  - Checks public GitHub Releases API (`/releases/latest`) for a newer semver tag containing an `.apk` asset, configured via `BuildConfig.GITHUB_REPO` or editable in Settings.
+  - Downloads APK to `cacheDir/updates/` with progress updates and launches system package installer via `FileProvider` (checking `canRequestPackageInstalls()` first).
+  - GitHub Actions workflow triggered on `v*` tags (and manual dispatch) runs tests, builds signed release APK (GitHub Secrets keystore when present, fallback to `keystores/debug.keystore` so in-place upgrades and Google Sign-In SHA-1 stay intact), and publishes the GitHub Release.
 - **Notifications (`TrackingNotificationManager.kt`):**
-  - Notification channel `active_shoe_channel` (`IMPORTANCE_LOW`).
-  - Shows persistent status bar notification when a shoe is tracking (`isActive == true`) and notification setting is enabled.
-  - Automatically cleared on stop or notification toggle off.
-- **Storage & Sync (`LocalDataManager.kt`, `DriveManager.kt`):**
-  - Local `SharedPreferences` JSON cache as primary source of truth.
-  - Seamless offline mode with dirty-flag tracking (`hasUnsyncedChanges`).
-  - Google Drive REST API v3 (App Data folder `shoes_ledger.json`, filtering out trashed files).
-  - CSV Export via Android Storage Access Framework (`ActivityResultContracts.CreateDocument`).
-  - One-tap Data Reset / Wipe (`clearAllLocalData()` + `clearShoesLedger()`) with red alert confirmation dialog.
-- **Settings & Goals (`SettingsManager.kt`, `ShoeRecord.kt`):**
-  - Separate `SharedPreferences` file (`shoe_tracker_settings`) for app settings.
-  - Reactive `StateFlow` properties: `distanceUnit` (km/mi), `darkMode` (system/light/dark), `autoSync` (Boolean), `showActiveShoeNotification` (Boolean), `defaultStepGoal` (Long), `enableStepTracking` (Boolean).
-  - `stepGoal` / Life Span target property per shoe (`ShoeRecord.kt`, default 10,000 steps).
-  - Optional step tracking: when disabled, app focuses purely on distance tracking.
-  - Distance stored in km internally; converted at display/export time via `convertDistance()`.
-- **Auth (`AuthManager.kt`):**
-  - Silent sign-in with interactive fallback requesting `DRIVE_APPDATA` OAuth scope.
-  - Exposes `getSignedInEmail()` and `signOut()` for Google Account info & sign-out in settings.
-- **State & Tracking Logic (`ShoeViewModel.kt`):**
-  - Single active shoe enforcement: starting any shoe automatically stops any currently active shoe and calculates its steps to prevent double-counting.
-  - Auto-updates Home Screen Widget (`ShoeWidget().updateAll`) and persistent active tracking notification on every mutation.
-  - Re-syncs local ledger on `MainActivity.onResume()` to capture widget toggles.
-  - Exposes `settingsManager` and `signedInEmail` for UI observation.
+  - Uses monochrome vector icon `R.drawable.ic_notification_shoe`, channel `active_shoe_channel` (`IMPORTANCE_LOW`), `setOnlyAlertOnce(true)`, and displays live session steps when available.
+- **Storage, Auth & Sync (`LocalDataManager.kt`, `DriveManager.kt`, `AuthManager.kt`):**
+  - Offline-first local JSON `SharedPreferences` ledger with dirty-flag tracking (`hasUnsyncedChanges`).
+  - Silent Google Sign-In on launch never forces an auth modal; users can opt into Drive sync from Settings.
+  - Respects `autoSync` toggle before pushing mutations to Drive; supports manual sync, CSV export, and full data wipe.
+- **Settings (`SettingsManager.kt`):**
+  - Reactive `StateFlow` settings: `distanceUnit` (km/mi), `darkMode` (system/light/dark), `useDynamicColor`, `autoSync`, `showActiveShoeNotification`, `defaultStepGoal`, `enableStepTracking`, `trackingSource` (auto/health_connect/phone_sensor), `strideLengthMeters`, `instantNfcToggle`, `githubRepo`.
+  - Distance stored in km internally; converted via `convertDistance()` and `convertToKm()` (fixing the Edit Shoe km/mi mismatch).
+- **UI Layer (Material 3 Athletic Theme):**
+  - Palette: cobalt primary + emerald active accents + amber/coral lifespan indicators, optional Material You Dynamic Color on Android 12+, `enableEdgeToEdge()`.
+  - Modular components: `ActiveShoeHeroCard`, `ShoeCard`, `ShoeDialogs` (`EditShoeDialog`, `DeleteShoeDialog`, `NfcScanConfirmDialog`, `UpdateAvailableDialog`), `SettingsComponents`.
+  - Screens: `SyncScreen` (TopAppBar, update/permission/NFC banners, live hero card, reorderable shoe list, FAB), `AddShoeScreen` (properly clears `pendingShoeName` on cancel), `SettingsScreen` (Updates, Step Tracking & Diagnostics, NFC, Appearance, Account & Sync, Data).
 - **Home Screen Widget (`ShoeWidget.kt`, `ToggleShoeAction.kt`):**
-  - Built with Jetpack Glance with explicit color providers for light/dark theme contrast.
-  - One-tap start/stop toggling directly from the home screen with auto-stop for previous shoes.
-- **UI Screens (`SyncScreen.kt`, `AddShoeScreen.kt`, `SettingsScreen.kt`):**
-  - Drag-and-drop reorderable shoe list.
-  - Shoe cards feature optional Life Span progress ring (`CircularProgressIndicator`) showing step completion percentage.
-  - Edit shoe dialog allows customizing Life Span target per shoe alongside name, total steps, and distance.
-  - Settings gear icon in header navigates to SettingsScreen.
-  - SettingsScreen sections: Google Account Info (signed-in email, Sign-Out / Sign-In), Tracking & Lifespan (Enable Step Tracking toggle, Show Active Shoe Notification toggle, Default Shoe Lifespan target), Data (Export CSV, Distance Unit km/mi, Data Reset / Wipe with confirmation), Appearance (Theme: System/Light/Dark), Sync (Auto-sync toggle), About (version).
-  - Direct creation with or without NFC, plus subsequent NFC pairing for existing shoes.
-- **Theme (`Theme.kt`, `Color.kt`):**
-  - Supports dark, light, and system-default themes via `ShoeTrackerTheme(darkTheme: Boolean)`.
-  - Light color scheme added alongside existing dark scheme.
+  - Day/night Glance `ColorProvider`, rounded corners, `LIVE` badge, respects `distanceUnit` and `enableStepTracking`.
+  - `ToggleShoeAction` delegates directly to `StepTrackingCoordinator` so widget toggles share sensor fallback, notifications, and error handling.
+- **Unit Testing Suite (`src/test/java/`):**
+  - `ShoeRecordTest.kt`, `LocalDataManagerTest.kt`, `SettingsManagerTest.kt`, `StepTrackingCoordinatorTest.kt`, `GitHubUpdateManagerTest.kt`.
 
-### Guidelines
-- No deprecated APIs (upgraded NFC parcelable extraction, modern Drive API client, suppressed unsupported compileSdk warnings).
-- Modular code.
-- Files kept under 350 lines.
-- Always check and update memory.
-
+### Build & Tooling
+- **AGP:** `8.13.2`, **Kotlin:** `1.9.0`, **Compile/Target SDK:** `34`, **Min SDK:** `26`.
+- **CI Properties:** `-PversionName`, `-PversionCode`, `-PgithubRepo` wired into `BuildConfig` and `defaultConfig`.
+- **Signing:** `release` uses env/property keystore if configured, else falls back to `keystores/debug.keystore`.
+- **`.gitignore`:** Ignores build/cache/local IDE files while keeping `keystores/debug.keystore` tracked.

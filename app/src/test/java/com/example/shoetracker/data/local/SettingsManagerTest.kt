@@ -1,0 +1,108 @@
+package com.example.shoetracker.data.local
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+class SettingsManagerTest {
+
+    private lateinit var settingsManager: SettingsManager
+
+    @Before
+    fun setup() {
+        val mockContext = FakeSharedPreferences.createMockContext()
+        settingsManager = SettingsManager(mockContext)
+    }
+
+    @Test
+    fun `test default settings values`() {
+        assertEquals(SettingsManager.UNIT_KM, settingsManager.distanceUnit.value)
+        assertEquals(SettingsManager.DARK_MODE_SYSTEM, settingsManager.darkMode.value)
+        assertTrue(settingsManager.autoSync.value)
+        assertTrue(settingsManager.showActiveShoeNotification.value)
+        assertEquals(10000L, settingsManager.defaultStepGoal.value)
+        assertTrue(settingsManager.enableStepTracking.value)
+        assertEquals(SettingsManager.SOURCE_AUTO, settingsManager.trackingSource.value)
+        assertEquals(0.76f, settingsManager.strideLengthMeters.value, 0.0001f)
+        assertFalse(settingsManager.useDynamicColor.value)
+        assertFalse(settingsManager.instantNfcToggle.value)
+    }
+
+    @Test
+    fun `test setDistanceUnit updates flow and unit conversions`() {
+        settingsManager.setDistanceUnit(SettingsManager.UNIT_MI)
+        assertEquals(SettingsManager.UNIT_MI, settingsManager.distanceUnit.value)
+        assertEquals(SettingsManager.UNIT_MI, settingsManager.distanceUnitLabel())
+
+        val distanceKm = 10.0
+        val convertedMi = settingsManager.convertDistance(distanceKm)
+        assertEquals(6.21371, convertedMi, 0.0001)
+        assertEquals(distanceKm, settingsManager.convertToKm(convertedMi), 0.0001)
+
+        settingsManager.setDistanceUnit(SettingsManager.UNIT_KM)
+        assertEquals(10.0, settingsManager.convertDistance(distanceKm), 0.0001)
+        assertEquals(10.0, settingsManager.convertToKm(10.0), 0.0001)
+    }
+
+    @Test
+    fun `test setDarkMode updates flow`() {
+        settingsManager.setDarkMode(SettingsManager.DARK_MODE_DARK)
+        assertEquals(SettingsManager.DARK_MODE_DARK, settingsManager.darkMode.value)
+
+        settingsManager.setDarkMode(SettingsManager.DARK_MODE_LIGHT)
+        assertEquals(SettingsManager.DARK_MODE_LIGHT, settingsManager.darkMode.value)
+    }
+
+    @Test
+    fun `test toggling boolean settings`() {
+        settingsManager.setAutoSync(false)
+        assertFalse(settingsManager.autoSync.value)
+
+        settingsManager.setShowActiveShoeNotification(false)
+        assertFalse(settingsManager.showActiveShoeNotification.value)
+
+        settingsManager.setEnableStepTracking(false)
+        assertFalse(settingsManager.enableStepTracking.value)
+
+        settingsManager.setUseDynamicColor(true)
+        assertTrue(settingsManager.useDynamicColor.value)
+
+        settingsManager.setInstantNfcToggle(true)
+        assertTrue(settingsManager.instantNfcToggle.value)
+    }
+
+    @Test
+    fun `test setDefaultStepGoal updates default goal`() {
+        settingsManager.setDefaultStepGoal(15000L)
+        assertEquals(15000L, settingsManager.defaultStepGoal.value)
+    }
+
+    @Test
+    fun `test trackingSource validation and strideLength clamping`() {
+        settingsManager.setTrackingSource(SettingsManager.SOURCE_PHONE_SENSOR)
+        assertEquals(SettingsManager.SOURCE_PHONE_SENSOR, settingsManager.trackingSource.value)
+
+        settingsManager.setTrackingSource("invalid_source")
+        assertEquals(SettingsManager.SOURCE_AUTO, settingsManager.trackingSource.value)
+
+        settingsManager.setStrideLengthMeters(0.1f)
+        assertEquals(SettingsManager.MIN_STRIDE_LENGTH_METERS, settingsManager.strideLengthMeters.value, 0.0001f)
+
+        settingsManager.setStrideLengthMeters(5.0f)
+        assertEquals(SettingsManager.MAX_STRIDE_LENGTH_METERS, settingsManager.strideLengthMeters.value, 0.0001f)
+
+        settingsManager.setStrideLengthMeters(0.82f)
+        assertEquals(0.82f, settingsManager.strideLengthMeters.value, 0.0001f)
+    }
+
+    @Test
+    fun `test github repo normalization`() {
+        settingsManager.setGithubRepo("  https://github.com/octocat/shoe-tracker.git/ ")
+        assertEquals("octocat/shoe-tracker", settingsManager.getEffectiveGithubRepo())
+
+        settingsManager.setGithubRepo("octocat/shoe-tracker")
+        assertEquals("octocat/shoe-tracker", settingsManager.getEffectiveGithubRepo())
+    }
+}

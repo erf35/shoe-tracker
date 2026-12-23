@@ -1,399 +1,330 @@
 package com.example.shoetracker.ui.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shoetracker.BuildConfig
+import com.example.shoetracker.data.health.TrackingDiagnostics
 import com.example.shoetracker.data.local.SettingsManager
+import com.example.shoetracker.data.update.UpdateState
+import java.text.NumberFormat
+import java.util.Locale
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     signedInEmail: String?,
     showActiveShoeNotification: Boolean,
     defaultStepGoal: Long,
     enableStepTracking: Boolean,
+    trackingSource: String,
+    strideLengthMeters: Float,
+    trackingDiagnostics: TrackingDiagnostics,
+    instantNfcToggle: Boolean,
+    useDynamicColor: Boolean,
     distanceUnit: String,
     darkMode: String,
     autoSync: Boolean,
+    githubRepo: String,
+    updateState: UpdateState,
     onDistanceUnitChanged: (String) -> Unit,
     onDarkModeChanged: (String) -> Unit,
+    onUseDynamicColorChanged: (Boolean) -> Unit,
     onAutoSyncChanged: (Boolean) -> Unit,
     onShowActiveShoeNotificationChanged: (Boolean) -> Unit,
     onDefaultStepGoalChanged: (Long) -> Unit,
     onEnableStepTrackingChanged: (Boolean) -> Unit,
+    onTrackingSourceChanged: (String) -> Unit,
+    onStrideLengthChanged: (Float) -> Unit,
+    onInstantNfcToggleChanged: (Boolean) -> Unit,
+    onGithubRepoChanged: (String) -> Unit,
+    onCheckForUpdates: () -> Unit,
+    onOpenUpdateDialog: () -> Unit,
+    onRequestPermissions: () -> Unit,
+    onOpenHealthConnect: () -> Unit,
     onSignOut: () -> Unit,
     onSignIn: () -> Unit,
+    onManualSyncNow: () -> Unit,
     onWipeData: () -> Unit,
     onExportCsv: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    var showWipeConfirmDialog by remember { mutableStateOf(false) }
-    var showStepGoalDialog by remember { mutableStateOf(false) }
+    var showWipeConfirm by remember { mutableStateOf(false) }
+    var showGoalDialog by remember { mutableStateOf(false) }
+    var showStrideDialog by remember { mutableStateOf(false) }
+    var showRepoDialog by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-            .verticalScroll(rememberScrollState())
-    ) {
-        Spacer(modifier = Modifier.height(24.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = onNavigateBack) {
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "Back"
-                )
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                "Settings",
-                fontSize = 32.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.primary
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                title = { Text("Settings", fontWeight = FontWeight.ExtraBold) }
             )
         }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // --- Google Account Section ---
-        SectionHeader("Google Account")
-
-        SettingsRow(
-            title = if (signedInEmail != null) "Signed in as" else "Google Account",
-            subtitle = signedInEmail ?: "Not signed in"
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(horizontal = 16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
-            if (signedInEmail != null) {
-                OutlinedButton(onClick = onSignOut) {
-                    Text("Sign Out")
+            Spacer(modifier = Modifier.height(6.dp))
+
+            SettingsSectionCard("App Updates (GitHub)") {
+                val updateSubtitle = when (updateState) {
+                    is UpdateState.Checking -> "Checking GitHub Releases…"
+                    is UpdateState.UpToDate -> "Up to date (v${updateState.checkedVersion})"
+                    is UpdateState.UpdateAvailable -> "New version ${updateState.release.tagName} available!"
+                    is UpdateState.Downloading -> "Downloading ${updateState.progressPercent}%…"
+                    is UpdateState.ReadyToInstall -> "Ready to install ${updateState.release.tagName}"
+                    is UpdateState.Error -> updateState.message
+                    UpdateState.Idle -> "Installed v${BuildConfig.VERSION_NAME}"
                 }
-            } else {
-                Button(onClick = onSignIn) {
-                    Text("Sign In")
+                SettingsRow(title = "Shoe Tracker v${BuildConfig.VERSION_NAME}", subtitle = updateSubtitle) {
+                    if (updateState is UpdateState.UpdateAvailable || updateState is UpdateState.ReadyToInstall) {
+                        Button(onClick = onOpenUpdateDialog, shape = RoundedCornerShape(50)) { Text("Install") }
+                    } else {
+                        OutlinedButton(onClick = onCheckForUpdates, enabled = updateState !is UpdateState.Checking && updateState !is UpdateState.Downloading) {
+                            Text("Check")
+                        }
+                    }
                 }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // --- Tracking & Lifespan Section ---
-        SectionHeader("Tracking & Lifespan")
-
-        SettingsRow(
-            title = "Enable Step Tracking",
-            subtitle = "Track step counts from Health Connect"
-        ) {
-            Switch(
-                checked = enableStepTracking,
-                onCheckedChange = onEnableStepTrackingChanged
-            )
-        }
-
-        Divider(modifier = Modifier.padding(vertical = 4.dp))
-
-        SettingsRow(
-            title = "Show Active Shoe Notification",
-            subtitle = "Persistent status bar notification when tracking"
-        ) {
-            Switch(
-                checked = showActiveShoeNotification,
-                onCheckedChange = onShowActiveShoeNotificationChanged
-            )
-        }
-
-        if (enableStepTracking) {
-            Divider(modifier = Modifier.padding(vertical = 4.dp))
-
-            SettingsRow(
-                title = "Default Shoe Lifespan",
-                subtitle = "${java.text.NumberFormat.getIntegerInstance().format(defaultStepGoal)} steps target"
-            ) {
-                OutlinedButton(onClick = { showStepGoalDialog = true }) {
-                    Text("Edit")
+                if (updateState is UpdateState.Downloading) {
+                    LinearProgressIndicator(progress = updateState.progressPercent / 100f, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
+                }
+                Divider()
+                SettingsRow(
+                    title = "GitHub Repository",
+                    subtitle = githubRepo.ifBlank { "Not configured (tap Edit)" }
+                ) {
+                    OutlinedButton(onClick = { showRepoDialog = true }) { Text("Edit") }
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // --- Data Section ---
-        SectionHeader("Data")
-
-        // Export CSV
-        SettingsRow(
-            title = "Export CSV",
-            subtitle = "Download shoe data as a CSV file"
-        ) {
-            OutlinedButton(onClick = onExportCsv) {
-                Text("Export")
+            SettingsSectionCard("Step Tracking & Diagnostics") {
+                SettingsRow("Enable Step Tracking", "Count steps via Health Connect or phone sensor") {
+                    Switch(checked = enableStepTracking, onCheckedChange = onEnableStepTrackingChanged)
+                }
+                if (enableStepTracking) {
+                    Divider()
+                    Text("Tracking Source", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
+                    SegmentedControl(
+                        options = listOf(SettingsManager.SOURCE_AUTO, SettingsManager.SOURCE_HEALTH_CONNECT, SettingsManager.SOURCE_PHONE_SENSOR),
+                        labels = listOf("Auto", "Health Connect", "Sensor"),
+                        selected = trackingSource,
+                        onSelected = onTrackingSourceChanged
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        DiagnosticPill(
+                            label = if (trackingDiagnostics.hcAvailable) "HC Available" else if (trackingDiagnostics.hcUpdateRequired) "HC Update Req" else "HC Missing",
+                            ok = trackingDiagnostics.hcAvailable,
+                            warning = trackingDiagnostics.hcUpdateRequired
+                        )
+                        DiagnosticPill(label = "HC Steps", ok = trackingDiagnostics.hasHcSteps)
+                        DiagnosticPill(label = "HC Distance", ok = trackingDiagnostics.hasHcDistance)
+                        DiagnosticPill(
+                            label = if (trackingDiagnostics.hasSensorHardware) "Step Sensor" else "No Sensor",
+                            ok = trackingDiagnostics.hasSensorHardware && trackingDiagnostics.hasActivityPermission,
+                            warning = trackingDiagnostics.hasSensorHardware && !trackingDiagnostics.hasActivityPermission
+                        )
+                    }
+                    Row(modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = onRequestPermissions, modifier = Modifier.weight(1f), shape = RoundedCornerShape(50)) {
+                            Text("Grant Perms", fontSize = 12.sp)
+                        }
+                        OutlinedButton(onClick = onOpenHealthConnect, modifier = Modifier.weight(1f), shape = RoundedCornerShape(50)) {
+                            Text("Health Connect", fontSize = 12.sp)
+                        }
+                    }
+                    Divider()
+                    SettingsRow("Stride Length", "${String.format(Locale.US, "%.2f", strideLengthMeters)} m (used for sensor / est. distance)") {
+                        OutlinedButton(onClick = { showStrideDialog = true }) { Text("Edit") }
+                    }
+                    Divider()
+                    SettingsRow("Default Shoe Lifespan", "${NumberFormat.getIntegerInstance().format(defaultStepGoal)} steps") {
+                        OutlinedButton(onClick = { showGoalDialog = true }) { Text("Edit") }
+                    }
+                }
+                Divider()
+                SettingsRow("Active Shoe Notification", "Persistent status bar notification while tracking") {
+                    Switch(checked = showActiveShoeNotification, onCheckedChange = onShowActiveShoeNotificationChanged)
+                }
             }
-        }
 
-        Divider(modifier = Modifier.padding(vertical = 4.dp))
-
-        // Distance Unit
-        DistanceUnitRow(
-            currentUnit = distanceUnit,
-            onUnitChanged = onDistanceUnitChanged
-        )
-
-        Divider(modifier = Modifier.padding(vertical = 4.dp))
-
-        // Data Reset / Wipe
-        SettingsRow(
-            title = "Data Reset / Wipe",
-            subtitle = "Clear all local data and Google Drive backup"
-        ) {
-            Button(
-                onClick = { showWipeConfirmDialog = true },
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-            ) {
-                Text("Wipe Data")
+            SettingsSectionCard("NFC") {
+                SettingsRow("Instant NFC Toggle", "Start or stop immediately on tag scan without confirming") {
+                    Switch(checked = instantNfcToggle, onCheckedChange = onInstantNfcToggleChanged)
+                }
             }
+
+            SettingsSectionCard("Appearance") {
+                SettingsRow("Theme", darkMode.replaceFirstChar { it.uppercase() }) {
+                    SegmentedControl(
+                        options = listOf(SettingsManager.DARK_MODE_SYSTEM, SettingsManager.DARK_MODE_LIGHT, SettingsManager.DARK_MODE_DARK),
+                        labels = listOf("Auto", "Light", "Dark"),
+                        selected = darkMode,
+                        onSelected = onDarkModeChanged
+                    )
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    Divider()
+                    SettingsRow("Dynamic Color (Material You)", "Adapt colors to your device wallpaper") {
+                        Switch(checked = useDynamicColor, onCheckedChange = onUseDynamicColorChanged)
+                    }
+                }
+            }
+
+            SettingsSectionCard("Account & Cloud Sync") {
+                SettingsRow(if (signedInEmail != null) "Signed in" else "Google Drive Backup", signedInEmail ?: "Offline mode (local only)") {
+                    if (signedInEmail != null) OutlinedButton(onClick = onSignOut) { Text("Sign Out") }
+                    else Button(onClick = onSignIn) { Text("Sign In") }
+                }
+                Divider()
+                SettingsRow("Auto-sync to Drive", "Push changes automatically when online") {
+                    Switch(checked = autoSync, onCheckedChange = onAutoSyncChanged)
+                }
+                if (signedInEmail != null) {
+                    Divider()
+                    SettingsRow("Manual Sync", "Upload current local ledger now") {
+                        OutlinedButton(onClick = onManualSyncNow) { Text("Sync") }
+                    }
+                }
+            }
+
+            SettingsSectionCard("Data") {
+                SettingsRow("Distance Unit", if (distanceUnit == SettingsManager.UNIT_KM) "Kilometers" else "Miles") {
+                    SegmentedControl(
+                        options = listOf(SettingsManager.UNIT_KM, SettingsManager.UNIT_MI),
+                        labels = listOf("km", "mi"),
+                        selected = distanceUnit,
+                        onSelected = onDistanceUnitChanged
+                    )
+                }
+                Divider()
+                SettingsRow("Export CSV", "Save shoe totals as a spreadsheet") {
+                    OutlinedButton(onClick = onExportCsv) { Text("Export") }
+                }
+                Divider()
+                SettingsRow("Wipe All Data", "Delete local shoes and Drive backup") {
+                    Button(
+                        onClick = { showWipeConfirm = true },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    ) { Text("Wipe") }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
         }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // --- Appearance Section ---
-        SectionHeader("Appearance")
-
-        DarkModeRow(
-            currentMode = darkMode,
-            onModeChanged = onDarkModeChanged
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // --- Sync Section ---
-        SectionHeader("Sync")
-
-        SettingsRow(
-            title = "Auto-sync to Google Drive",
-            subtitle = "Push changes to Drive automatically"
-        ) {
-            Switch(
-                checked = autoSync,
-                onCheckedChange = onAutoSyncChanged
-            )
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // --- About Section ---
-        SectionHeader("About")
-        Text(
-            "Shoe Tracker v1.0",
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(vertical = 8.dp)
-        )
     }
 
-    if (showWipeConfirmDialog) {
+    if (showWipeConfirm) {
         AlertDialog(
-            onDismissRequest = { showWipeConfirmDialog = false },
-            title = { Text("Confirm Data Wipe") },
-            text = { Text("Are you sure you want to reset and wipe all data? This will delete all local shoes and permanently remove your Google Drive cloud backup. This action cannot be undone.") },
+            onDismissRequest = { showWipeConfirm = false },
+            title = { Text("Confirm Data Wipe", fontWeight = FontWeight.Bold) },
+            text = { Text("Delete all local shoes and permanently remove your Google Drive backup? This cannot be undone.") },
             confirmButton = {
                 Button(
-                    onClick = {
-                        showWipeConfirmDialog = false
-                        onWipeData()
-                    },
+                    onClick = { showWipeConfirm = false; onWipeData() },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-                ) {
-                    Text("Wipe All Data")
-                }
+                ) { Text("Wipe All Data") }
             },
-            dismissButton = {
-                TextButton(onClick = { showWipeConfirmDialog = false }) {
-                    Text("Cancel")
-                }
-            }
+            dismissButton = { TextButton(onClick = { showWipeConfirm = false }) { Text("Cancel") } }
         )
     }
 
-    if (showStepGoalDialog) {
-        var inputGoal by remember { mutableStateOf(defaultStepGoal.toString()) }
+    if (showGoalDialog) {
+        var input by remember { mutableStateOf(defaultStepGoal.toString()) }
         AlertDialog(
-            onDismissRequest = { showStepGoalDialog = false },
-            title = { Text("Default Shoe Lifespan Target") },
-            text = {
-                OutlinedTextField(
-                    value = inputGoal,
-                    onValueChange = { input ->
-                        if (input.all { it.isDigit() }) {
-                            inputGoal = input
-                        }
-                    },
-                    label = { Text("Lifespan Target (steps)") },
-                    singleLine = true
-                )
-            },
+            onDismissRequest = { showGoalDialog = false },
+            title = { Text("Default Lifespan Target") },
+            text = { OutlinedTextField(value = input, onValueChange = { if (it.all(Char::isDigit)) input = it }, label = { Text("Steps") }, singleLine = true) },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        val parsed = inputGoal.toLongOrNull()
-                        if (parsed != null && parsed > 0) {
-                            onDefaultStepGoalChanged(parsed)
-                        }
-                        showStepGoalDialog = false
-                    }
-                ) {
-                    Text("Save")
-                }
+                TextButton(onClick = {
+                    input.toLongOrNull()?.takeIf { it > 0L }?.let(onDefaultStepGoalChanged)
+                    showGoalDialog = false
+                }) { Text("Save") }
             },
-            dismissButton = {
-                TextButton(onClick = { showStepGoalDialog = false }) {
-                    Text("Cancel")
-                }
-            }
+            dismissButton = { TextButton(onClick = { showGoalDialog = false }) { Text("Cancel") } }
         )
     }
-}
 
-@Composable
-private fun SectionHeader(title: String) {
-    Text(
-        title,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(bottom = 8.dp)
-    )
-}
-
-@Composable
-private fun SettingsRow(
-    title: String,
-    subtitle: String? = null,
-    trailing: @Composable () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-            if (subtitle != null) {
-                Text(
-                    subtitle,
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Spacer(modifier = Modifier.width(16.dp))
-        trailing()
-    }
-}
-
-@Composable
-private fun DistanceUnitRow(
-    currentUnit: String,
-    onUnitChanged: (String) -> Unit
-) {
-    SettingsRow(
-        title = "Distance Unit",
-        subtitle = if (currentUnit == SettingsManager.UNIT_KM) "Kilometers" else "Miles"
-    ) {
-        SegmentedControl(
-            options = listOf(SettingsManager.UNIT_KM, SettingsManager.UNIT_MI),
-            labels = listOf("km", "mi"),
-            selected = currentUnit,
-            onSelected = onUnitChanged
+    if (showStrideDialog) {
+        var input by remember { mutableStateOf(String.format(Locale.US, "%.2f", strideLengthMeters)) }
+        AlertDialog(
+            onDismissRequest = { showStrideDialog = false },
+            title = { Text("Stride Length (meters)") },
+            text = { OutlinedTextField(value = input, onValueChange = { if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*$"))) input = it }, label = { Text("e.g. 0.76") }, singleLine = true) },
+            confirmButton = {
+                TextButton(onClick = {
+                    input.toFloatOrNull()?.let(onStrideLengthChanged)
+                    showStrideDialog = false
+                }) { Text("Save") }
+            },
+            dismissButton = { TextButton(onClick = { showStrideDialog = false }) { Text("Cancel") } }
         )
     }
-}
 
-
-
-@Composable
-private fun DarkModeRow(
-    currentMode: String,
-    onModeChanged: (String) -> Unit
-) {
-    var expanded by remember { mutableStateOf(false) }
-    val modeLabel = when (currentMode) {
-        SettingsManager.DARK_MODE_LIGHT -> "Light"
-        SettingsManager.DARK_MODE_DARK -> "Dark"
-        else -> "System"
-    }
-
-    SettingsRow(
-        title = "Theme",
-        subtitle = modeLabel
-    ) {
-        Box {
-            OutlinedButton(onClick = { expanded = true }) {
-                Text(modeLabel)
-            }
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false }
-            ) {
-                DropdownMenuItem(
-                    text = { Text("System") },
-                    onClick = {
-                        onModeChanged(SettingsManager.DARK_MODE_SYSTEM)
-                        expanded = false
-                    }
-                )
-                DropdownMenuItem(
-                    text = { Text("Light") },
-                    onClick = {
-                        onModeChanged(SettingsManager.DARK_MODE_LIGHT)
-                        expanded = false
-                    }
-                )
-                DropdownMenuItem(
-                    text = { Text("Dark") },
-                    onClick = {
-                        onModeChanged(SettingsManager.DARK_MODE_DARK)
-                        expanded = false
-                    }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SegmentedControl(
-    options: List<String>,
-    labels: List<String>,
-    selected: String,
-    onSelected: (String) -> Unit
-) {
-    Row {
-        options.forEachIndexed { index, option ->
-            val isSelected = option == selected
-            FilledTonalButton(
-                onClick = { onSelected(option) },
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = if (isSelected) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                ),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-                modifier = Modifier.padding(start = if (index > 0) 4.dp else 0.dp)
-            ) {
-                Text(labels[index], fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            }
-        }
+    if (showRepoDialog) {
+        var input by remember { mutableStateOf(githubRepo) }
+        AlertDialog(
+            onDismissRequest = { showRepoDialog = false },
+            title = { Text("GitHub Repository") },
+            text = { OutlinedTextField(value = input, onValueChange = { input = it }, label = { Text("owner/repo") }, singleLine = true) },
+            confirmButton = {
+                TextButton(onClick = {
+                    onGithubRepoChanged(input)
+                    showRepoDialog = false
+                }) { Text("Save") }
+            },
+            dismissButton = { TextButton(onClick = { showRepoDialog = false }) { Text("Cancel") } }
+        )
     }
 }

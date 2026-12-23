@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 import com.example.shoetracker.MainActivity
 import com.example.shoetracker.R
 import com.example.shoetracker.data.model.ShoeRecord
+import java.text.NumberFormat
 
 class TrackingNotificationManager(private val context: Context) {
 
@@ -39,7 +40,11 @@ class TrackingNotificationManager(private val context: Context) {
         }
     }
 
-    fun updateNotification(activeShoe: ShoeRecord?, showNotificationEnabled: Boolean) {
+    fun updateNotification(
+        activeShoe: ShoeRecord?,
+        showNotificationEnabled: Boolean,
+        liveSteps: Long? = null
+    ) {
         if (activeShoe == null || !activeShoe.isActive || !showNotificationEnabled) {
             cancelNotification()
             return
@@ -55,11 +60,19 @@ class TrackingNotificationManager(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val contentText = if (liveSteps != null && liveSteps > 0L) {
+            val formatted = NumberFormat.getIntegerInstance().format(liveSteps)
+            "Tracking: ${activeShoe.name} • +$formatted steps"
+        } else {
+            "Currently tracking: ${activeShoe.name}"
+        }
+
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_notification_shoe)
             .setContentTitle("Shoe Tracking Active")
-            .setContentText("Currently tracking: ${activeShoe.name}")
+            .setContentText(contentText)
             .setOngoing(true)
+            .setOnlyAlertOnce(true)
             .setContentIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()

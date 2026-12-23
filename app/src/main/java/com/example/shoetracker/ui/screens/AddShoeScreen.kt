@@ -1,20 +1,50 @@
 package com.example.shoetracker.ui.screens
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoetracker.ui.UiState
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddShoeScreen(
-    uiState: UiState, 
-    onInitializeTag: (String) -> Unit, 
+    uiState: UiState,
+    onInitializeTag: (String) -> Unit,
+    onCancelInitializeTag: () -> Unit,
     onAddWithoutNfc: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
@@ -28,102 +58,139 @@ fun AddShoeScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Add New Shoe", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            "Enter a name for your shoe. You can pair it with an NFC tag or add it directly.",
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-        
-        OutlinedTextField(
-            value = shoeName,
-            onValueChange = { shoeName = it },
-            label = { Text("Shoe Name (e.g. Marathon Trainers)") },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !isReadyToTap,
-            singleLine = true,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                focusedLabelColor = MaterialTheme.colorScheme.primary
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
+                navigationIcon = {
+                    IconButton(onClick = {
+                        if (isReadyToTap) onCancelInitializeTag()
+                        onNavigateBack()
+                    }) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                title = { Text("Add New Shoe", fontWeight = FontWeight.ExtraBold) }
             )
-        )
-        
-        Spacer(modifier = Modifier.height(24.dp))
-        
-        Button(
-            onClick = { 
-                isReadyToTap = true
-                onInitializeTag(shoeName.trim())
-            },
-            enabled = shoeName.isNotBlank() && !isReadyToTap,
-            modifier = Modifier.fillMaxWidth().height(50.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-        ) {
-            Text("Initialize NFC Tag", fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
-        
-        Spacer(modifier = Modifier.height(12.dp))
-        
-        OutlinedButton(
-            onClick = {
-                onAddWithoutNfc(shoeName.trim())
-            },
-            enabled = shoeName.isNotBlank() && !isReadyToTap,
-            modifier = Modifier.fillMaxWidth().height(50.dp)
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Add Without NFC", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-        }
-        
-        Spacer(modifier = Modifier.height(24.dp))
-        
-        if (isReadyToTap) {
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                modifier = Modifier.fillMaxWidth()
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        "Hold phone to a blank NFC tag...", 
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.weight(1f),
-                        fontWeight = FontWeight.Medium
+                        "Name your shoe",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
                     )
-                    TextButton(onClick = { isReadyToTap = false }) {
-                        Text("Cancel", color = MaterialTheme.colorScheme.primary)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        "Write its ID to a blank NFC tag, or add it directly and pair a tag later from Edit.",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    OutlinedTextField(
+                        value = shoeName,
+                        onValueChange = { shoeName = it },
+                        label = { Text("Shoe Name (e.g. Pegasus 41)") },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !isReadyToTap,
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp)
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(
+                        onClick = {
+                            isReadyToTap = true
+                            onInitializeTag(shoeName.trim())
+                        },
+                        enabled = shoeName.isNotBlank() && !isReadyToTap,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Text("Initialize NFC Tag", fontWeight = FontWeight.Bold)
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    OutlinedButton(
+                        onClick = { onAddWithoutNfc(shoeName.trim()) },
+                        enabled = shoeName.isNotBlank() && !isReadyToTap,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Text("Add Without NFC", fontWeight = FontWeight.Bold)
                     }
                 }
             }
+
+            if (isReadyToTap) {
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                "Waiting for NFC tag…",
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Text(
+                                "Hold the back of your phone against a blank tag.",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                            )
+                        }
+                        TextButton(onClick = {
+                            isReadyToTap = false
+                            onCancelInitializeTag()
+                        }) {
+                            Text("Cancel", fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+
+            when (uiState) {
+                is UiState.Loading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                is UiState.Success -> Text(
+                    uiState.message,
+                    color = MaterialTheme.colorScheme.secondary,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                )
+                is UiState.Error -> Text(
+                    "Error: ${uiState.error}",
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                )
+                else -> Unit
+            }
         }
-        
-        Spacer(modifier = Modifier.height(16.dp))
-        
-        when (uiState) {
-            is UiState.Loading -> CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-            is UiState.Success -> Text(uiState.message, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            is UiState.Error -> Text("Error: ${uiState.error}", color = MaterialTheme.colorScheme.error)
-            else -> {}
-        }
-        
-        Spacer(modifier = Modifier.weight(1f))
-        OutlinedButton(
-            onClick = onNavigateBack,
-            modifier = Modifier.fillMaxWidth().height(50.dp)
-        ) {
-            Text("Back to Collection", color = MaterialTheme.colorScheme.onSurface)
-        }
-        Spacer(modifier = Modifier.height(16.dp))
     }
 }

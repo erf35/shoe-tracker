@@ -2,6 +2,7 @@ package com.example.shoetracker.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.shoetracker.BuildConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +19,11 @@ class SettingsManager(context: Context) {
         private const val KEY_SHOW_ACTIVE_SHOE_NOTIFICATION = "show_active_shoe_notification"
         private const val KEY_DEFAULT_STEP_GOAL = "default_step_goal"
         private const val KEY_ENABLE_STEP_TRACKING = "enable_step_tracking"
+        private const val KEY_TRACKING_SOURCE = "tracking_source"
+        private const val KEY_STRIDE_LENGTH_METERS = "stride_length_meters"
+        private const val KEY_USE_DYNAMIC_COLOR = "use_dynamic_color"
+        private const val KEY_INSTANT_NFC_TOGGLE = "instant_nfc_toggle"
+        private const val KEY_GITHUB_REPO = "github_repo"
 
         const val UNIT_KM = "km"
         const val UNIT_MI = "mi"
@@ -25,6 +31,14 @@ class SettingsManager(context: Context) {
         const val DARK_MODE_SYSTEM = "system"
         const val DARK_MODE_LIGHT = "light"
         const val DARK_MODE_DARK = "dark"
+
+        const val SOURCE_AUTO = "auto"
+        const val SOURCE_HEALTH_CONNECT = "health_connect"
+        const val SOURCE_PHONE_SENSOR = "phone_sensor"
+
+        const val DEFAULT_STRIDE_LENGTH_METERS = 0.76f
+        const val MIN_STRIDE_LENGTH_METERS = 0.3f
+        const val MAX_STRIDE_LENGTH_METERS = 2.0f
 
         private const val KM_TO_MI = 0.621371
     }
@@ -40,7 +54,8 @@ class SettingsManager(context: Context) {
     private val _autoSync = MutableStateFlow(prefs.getBoolean(KEY_AUTO_SYNC, true))
     val autoSync: StateFlow<Boolean> = _autoSync.asStateFlow()
 
-    private val _showActiveShoeNotification = MutableStateFlow(prefs.getBoolean(KEY_SHOW_ACTIVE_SHOE_NOTIFICATION, true))
+    private val _showActiveShoeNotification =
+        MutableStateFlow(prefs.getBoolean(KEY_SHOW_ACTIVE_SHOE_NOTIFICATION, true))
     val showActiveShoeNotification: StateFlow<Boolean> = _showActiveShoeNotification.asStateFlow()
 
     private val _defaultStepGoal = MutableStateFlow(prefs.getLong(KEY_DEFAULT_STEP_GOAL, 10000L))
@@ -48,6 +63,27 @@ class SettingsManager(context: Context) {
 
     private val _enableStepTracking = MutableStateFlow(prefs.getBoolean(KEY_ENABLE_STEP_TRACKING, true))
     val enableStepTracking: StateFlow<Boolean> = _enableStepTracking.asStateFlow()
+
+    private val _trackingSource =
+        MutableStateFlow(prefs.getString(KEY_TRACKING_SOURCE, SOURCE_AUTO) ?: SOURCE_AUTO)
+    val trackingSource: StateFlow<String> = _trackingSource.asStateFlow()
+
+    private val _strideLengthMeters = MutableStateFlow(
+        prefs.getFloat(KEY_STRIDE_LENGTH_METERS, DEFAULT_STRIDE_LENGTH_METERS)
+            .coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
+    )
+    val strideLengthMeters: StateFlow<Float> = _strideLengthMeters.asStateFlow()
+
+    private val _useDynamicColor = MutableStateFlow(prefs.getBoolean(KEY_USE_DYNAMIC_COLOR, false))
+    val useDynamicColor: StateFlow<Boolean> = _useDynamicColor.asStateFlow()
+
+    private val _instantNfcToggle = MutableStateFlow(prefs.getBoolean(KEY_INSTANT_NFC_TOGGLE, false))
+    val instantNfcToggle: StateFlow<Boolean> = _instantNfcToggle.asStateFlow()
+
+    private val _githubRepo = MutableStateFlow(
+        prefs.getString(KEY_GITHUB_REPO, null) ?: BuildConfig.GITHUB_REPO
+    )
+    val githubRepo: StateFlow<String> = _githubRepo.asStateFlow()
 
     // --- Setters ---
 
@@ -81,11 +117,58 @@ class SettingsManager(context: Context) {
         _defaultStepGoal.value = goal
     }
 
+    fun setTrackingSource(source: String) {
+        val valid = when (source) {
+            SOURCE_HEALTH_CONNECT, SOURCE_PHONE_SENSOR -> source
+            else -> SOURCE_AUTO
+        }
+        prefs.edit().putString(KEY_TRACKING_SOURCE, valid).apply()
+        _trackingSource.value = valid
+    }
+
+    fun setStrideLengthMeters(meters: Float) {
+        val clamped = meters.coerceIn(MIN_STRIDE_LENGTH_METERS, MAX_STRIDE_LENGTH_METERS)
+        prefs.edit().putFloat(KEY_STRIDE_LENGTH_METERS, clamped).apply()
+        _strideLengthMeters.value = clamped
+    }
+
+    fun setUseDynamicColor(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_USE_DYNAMIC_COLOR, enabled).apply()
+        _useDynamicColor.value = enabled
+    }
+
+    fun setInstantNfcToggle(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_INSTANT_NFC_TOGGLE, enabled).apply()
+        _instantNfcToggle.value = enabled
+    }
+
+    fun setGithubRepo(repo: String) {
+        val cleaned = repo.trim()
+        prefs.edit().putString(KEY_GITHUB_REPO, cleaned).apply()
+        _githubRepo.value = cleaned
+    }
+
     // --- Utility ---
+
+    /** Return trimmed GitHub repo slug ("owner/repo"), stripping URL prefix if pasted. */
+    fun getEffectiveGithubRepo(): String {
+        val raw = _githubRepo.value.ifBlank { BuildConfig.GITHUB_REPO }.trim()
+        return raw
+            .removePrefix("https://github.com/")
+            .removePrefix("http://github.com/")
+            .removePrefix("github.com/")
+            .trimEnd('/')
+            .removeSuffix(".git")
+    }
 
     /** Convert a distance stored in km to the user's chosen display unit. */
     fun convertDistance(distanceKm: Double): Double {
         return if (_distanceUnit.value == UNIT_MI) distanceKm * KM_TO_MI else distanceKm
+    }
+
+    /** Convert a distance from the user's chosen display unit back to km for storage. */
+    fun convertToKm(displayDistance: Double): Double {
+        return if (_distanceUnit.value == UNIT_MI) displayDistance / KM_TO_MI else displayDistance
     }
 
     /** Return the label for the current distance unit. */

@@ -1,20 +1,31 @@
 package com.example.shoetracker.ui
 
 import android.app.Application
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.shoetracker.BuildConfig
 import com.example.shoetracker.data.auth.AuthManager
 import com.example.shoetracker.data.drive.DriveManager
 import com.example.shoetracker.data.health.HealthConnectManager
+import com.example.shoetracker.data.health.LiveTrackingStats
+import com.example.shoetracker.data.health.StepTrackingCoordinator
+import com.example.shoetracker.data.health.TrackingDiagnostics
 import com.example.shoetracker.data.local.LocalDataManager
 import com.example.shoetracker.data.local.SettingsManager
 import com.example.shoetracker.data.model.ShoeRecord
-import com.example.shoetracker.widget.ShoeWidget
 import com.example.shoetracker.data.notification.TrackingNotificationManager
+import com.example.shoetracker.data.update.GitHubReleaseInfo
+import com.example.shoetracker.data.update.GitHubUpdateManager
+import com.example.shoetracker.data.update.UpdateState
+import com.example.shoetracker.widget.ShoeWidget
 import com.google.api.client.googleapis.extensions.android.gms.auth.UserRecoverableAuthIOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,56 +37,110 @@ sealed class UiState {
     data class AuthRequired(val intent: Intent?) : UiState()
     data class Success(val message: String) : UiState()
     data class Error(val error: String) : UiState()
-    data class ShoeStateChanged(val shoe: ShoeRecord, val stepsAdded: Long, val distanceAdded: Double, val isStarted: Boolean) : UiState()
+    data class ShoeStateChanged(
+        val shoe: ShoeRecord,
+        val stepsAdded: Long,
+        val distanceAdded: Double,
+        val isStarted: Boolean
+    ) : UiState()
 }
 
 class ShoeViewModel(application: Application) : AndroidViewModel(application) {
-    
+
     private val _uiState = MutableStateFlow<UiState>(UiState.Idle)
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
-
     private val _shoes = MutableStateFlow<List<ShoeRecord>>(emptyList())
     val shoes: StateFlow<List<ShoeRecord>> = _shoes.asStateFlow()
-
     private val _signedInEmail = MutableStateFlow<String?>(null)
     val signedInEmail: StateFlow<String?> = _signedInEmail.asStateFlow()
+    private val _pendingPairingShoe = MutableStateFlow<ShoeRecord?>(null)
+    val pendingPairingShoe: StateFlow<ShoeRecord?> = _pendingPairingShoe.asStateFlow()
+    private val _pendingNfcConfirmShoe = MutableStateFlow<ShoeRecord?>(null)
+    val pendingNfcConfirmShoe: StateFlow<ShoeRecord?> = _pendingNfcConfirmShoe.asStateFlow()
+    private val _activeShoeLiveStats = MutableStateFlow(LiveTrackingStats())
+    val activeShoeLiveStats: StateFlow<LiveTrackingStats> = _activeShoeLiveStats.asStateFlow()
+    private val _trackingDiagnostics = MutableStateFlow(TrackingDiagnostics())
+    val trackingDiagnostics: StateFlow<TrackingDiagnostics> = _trackingDiagnostics.asStateFlow()
+    private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
+    val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
+    private val _snackbarMessage = MutableStateFlow<String?>(null)
+    val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
 
     private val authManager = AuthManager(application)
-    val healthConnectManager = HealthConnectManager(application)
-    private var driveManager: DriveManager? = null
+    val trackingCoordinator = StepTrackingCoordinator(application)
+    val healthConnectManager: HealthConnectManager get() = trackingCoordinator.healthConnectManager
+    val updateManager = GitHubUpdateManager(application)
     private val localDataManager = LocalDataManager(application)
     val settingsManager = SettingsManager(application)
     private val trackingNotificationManager = TrackingNotificationManager(application)
+    private var driveManager: DriveManager? = null
 
     var pendingShoeName: String? = null
+    private var liveStatsJob: Job? = null
 
-    private val _pendingPairingShoe = MutableStateFlow<ShoeRecord?>(null)
-    val pendingPairingShoe: StateFlow<ShoeRecord?> = _pendingPairingShoe.asStateFlow()
+    fun initializeAuth() {
+        _shoes.value = localDataManager.getShoesLedger()
+        updateTrackingNotification()
+        refreshDiagnostics()
+        _signedInEmail.value = authManager.getSignedInEmail()
+        // Offline-first: silent sign-in only; never force an auth modal on launch.
+        authManager.getSilentSignInTask()
+            .addOnSuccessListener { account ->
+                val googleAccount = account.account
+                if (googleAccount != null) {
+                    driveManager = DriveManager(getApplication(), googleAccount)
+                    _signedInEmail.value = authManager.getSignedInEmail()
+                    loadShoes()
+                }
+            }
+            .addOnFailureListener {
+                // Stay in offline mode until user opts in from Settings.
+            }
+    }
 
-    private fun updateWidget() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                ShoeWidget().updateAll(getApplication())
-            } catch (e: Exception) {
-                // Ignore widget refresh error in background
+    fun handleSignInResult(intent: Intent) {
+        val account = authManager.getSignedInAccount(intent)
+        if (account != null) {
+            driveManager = DriveManager(getApplication(), account)
+            _signedInEmail.value = authManager.getSignedInEmail()
+            _snackbarMessage.value = "Signed in as ${_signedInEmail.value ?: "Google Account"}"
+            loadShoes()
+        } else {
+            _snackbarMessage.value = "Sign in failed or cancelled"
+        }
+    }
+
+    fun refreshDiagnostics() {
+        viewModelScope.launch {
+            _trackingDiagnostics.value = trackingCoordinator.getDiagnostics()
+        }
+    }
+
+    fun startLiveUpdates() {
+        liveStatsJob?.cancel()
+        liveStatsJob = viewModelScope.launch {
+            while (true) {
+                val activeShoe = _shoes.value.firstOrNull { it.isActive }
+                if (activeShoe != null) {
+                    val stats = trackingCoordinator.getLiveStats(activeShoe)
+                    _activeShoeLiveStats.value = stats
+                    trackingNotificationManager.updateNotification(
+                        activeShoe,
+                        settingsManager.showActiveShoeNotification.value,
+                        stats.steps
+                    )
+                    delay(5000L)
+                } else {
+                    _activeShoeLiveStats.value = LiveTrackingStats()
+                    break
+                }
             }
         }
     }
 
-    private fun updateTrackingNotification() {
-        val activeShoe = _shoes.value.firstOrNull { it.isActive }
-        trackingNotificationManager.updateNotification(
-            activeShoe,
-            settingsManager.showActiveShoeNotification.value
-        )
-    }
-
-    fun startNfcPairing(shoe: ShoeRecord) {
-        _pendingPairingShoe.value = shoe
-    }
-
-    fun cancelNfcPairing() {
-        _pendingPairingShoe.value = null
+    fun stopLiveUpdates() {
+        liveStatsJob?.cancel()
+        liveStatsJob = null
     }
 
     fun refreshFromLocalLedger() {
@@ -84,317 +149,164 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
             _shoes.value = localShoes
             updateTrackingNotification()
         }
-    }
-
-    fun initializeAuth() {
-        _shoes.value = localDataManager.getShoesLedger()
-        updateTrackingNotification()
-        _signedInEmail.value = authManager.getSignedInEmail()
-        _uiState.value = UiState.Loading
-        val task = authManager.getSilentSignInTask()
-        task.addOnSuccessListener { googleSignInAccount ->
-            val account = googleSignInAccount.account
-            if (account != null) {
-                driveManager = DriveManager(getApplication(), account)
-                _signedInEmail.value = authManager.getSignedInEmail()
-                _uiState.value = UiState.Idle
-                loadShoes()
-            } else {
-                _uiState.value = UiState.AuthRequired(authManager.getSignInIntent())
-            }
-        }.addOnFailureListener {
-            _uiState.value = UiState.AuthRequired(authManager.getSignInIntent())
-        }
-    }
-
-    fun handleSignInResult(intent: Intent) {
-        val account = authManager.getSignedInAccount(intent)
-        if (account != null) {
-            driveManager = DriveManager(getApplication(), account)
-            _signedInEmail.value = authManager.getSignedInEmail()
-            _uiState.value = UiState.Idle
-            loadShoes()
-        } else {
-            _uiState.value = UiState.Error("Sign in failed or cancelled.")
-        }
+        refreshDiagnostics()
+        startLiveUpdates()
     }
 
     fun toggleShoeState(shoeId: String) {
         viewModelScope.launch {
             _uiState.value = UiState.Loading
-            
             try {
-                val ledger = _shoes.value.toMutableList()
-                val shoeIndex = ledger.indexOfFirst { it.shoeId == shoeId }
-                
-                if (shoeIndex == -1) {
+                val result = trackingCoordinator.toggleShoe(shoeId)
+                if (result == null) {
                     _uiState.value = UiState.Error("Shoe not found in ledger")
                     return@launch
                 }
-                
-                val targetShoe = ledger[shoeIndex]
-                val now = System.currentTimeMillis()
-
-                if (targetShoe.isActive) {
-                    // Stop tracking target shoe
-                    val (stepsSinceLastSync, distanceSinceLastSync) = healthConnectManager.aggregateStatsSince(targetShoe.lastSyncTimestamp)
-                    val updatedShoe = targetShoe.copy(
-                        totalSteps = targetShoe.totalSteps + stepsSinceLastSync,
-                        totalDistance = targetShoe.totalDistance + distanceSinceLastSync,
-                        isActive = false,
-                        lastSyncTimestamp = now
-                    )
-                    ledger[shoeIndex] = updatedShoe
-                    _uiState.value = UiState.ShoeStateChanged(updatedShoe, stepsSinceLastSync, distanceSinceLastSync, false)
-                } else {
-                    // Starting target shoe: stop any currently active shoe first to prevent overlapping steps
-                    val activeIndex = ledger.indexOfFirst { it.isActive }
-                    if (activeIndex != -1 && activeIndex != shoeIndex) {
-                        val activeShoe = ledger[activeIndex]
-                        val (activeSteps, activeDistance) = healthConnectManager.aggregateStatsSince(activeShoe.lastSyncTimestamp)
-                        ledger[activeIndex] = activeShoe.copy(
-                            totalSteps = activeShoe.totalSteps + activeSteps,
-                            totalDistance = activeShoe.totalDistance + activeDistance,
-                            isActive = false,
-                            lastSyncTimestamp = now
-                        )
-                    }
-
-                    val updatedShoe = targetShoe.copy(
-                        isActive = true,
-                        lastSyncTimestamp = now
-                    )
-                    ledger[shoeIndex] = updatedShoe
-                    _uiState.value = UiState.ShoeStateChanged(updatedShoe, 0L, 0.0, true)
-                }
-                
-                localDataManager.saveShoesLedger(ledger)
-                localDataManager.setUnsyncedChanges(true)
-                _shoes.value = ledger
-                updateWidget()
-                updateTrackingNotification()
-
-                val dManager = driveManager
-                if (dManager != null) {
-                    try {
-                        dManager.updateShoesLedger(ledger)
-                        localDataManager.setUnsyncedChanges(false)
-                    } catch (e: UserRecoverableAuthIOException) {
-                        _uiState.value = UiState.AuthRequired(e.intent)
-                    } catch (e: Exception) {
-                        // Ignore offline errors
-                    }
-                }
+                _shoes.value = result.updatedLedger
+                _uiState.value = UiState.ShoeStateChanged(
+                    shoe = result.targetShoe,
+                    stepsAdded = result.stepsAdded,
+                    distanceAdded = result.distanceAddedKm,
+                    isStarted = result.isStarted
+                )
+                result.warning?.let { _snackbarMessage.value = it }
+                refreshDiagnostics()
+                startLiveUpdates()
+                syncToDriveIfEnabled(result.updatedLedger)
             } catch (e: Exception) {
                 _uiState.value = UiState.Error("Toggle failed: ${e.message}")
             }
         }
     }
 
+    fun onNfcShoeScanned(shoeId: String) {
+        val shoe = _shoes.value.find { it.shoeId == shoeId }
+        if (shoe == null) {
+            _snackbarMessage.value = "Unrecognized shoe tag"
+            return
+        }
+        if (settingsManager.instantNfcToggle.value) {
+            toggleShoeState(shoe.shoeId)
+        } else {
+            _pendingNfcConfirmShoe.value = shoe
+        }
+    }
+
+    fun dismissNfcConfirm() { _pendingNfcConfirmShoe.value = null }
+    fun startNfcPairing(shoe: ShoeRecord) { _pendingPairingShoe.value = shoe }
+    fun cancelNfcPairing() { _pendingPairingShoe.value = null }
+    fun clearState() { _uiState.value = UiState.Idle }
+    fun clearSnackbar() { _snackbarMessage.value = null }
+    fun dismissUpdate() { _updateState.value = UpdateState.Idle }
+    fun triggerSignIn() { _uiState.value = UiState.AuthRequired(authManager.getSignInIntent()) }
+    fun setDefaultStepGoal(goal: Long) = settingsManager.setDefaultStepGoal(goal)
+    fun setEnableStepTracking(enabled: Boolean) = settingsManager.setEnableStepTracking(enabled)
+
     fun loadShoes() {
         viewModelScope.launch {
             _shoes.value = localDataManager.getShoesLedger()
             updateTrackingNotification()
-            
             val dManager = driveManager ?: return@launch
             try {
                 if (localDataManager.hasUnsyncedChanges()) {
-                    dManager.updateShoesLedger(_shoes.value)
-                    localDataManager.setUnsyncedChanges(false)
-                } else {
-                    val driveShoes = dManager.getShoesLedger()
-                    // Re-check after the network call in case local changes were made while we were fetching
-                    if (localDataManager.hasUnsyncedChanges()) {
+                    if (settingsManager.autoSync.value) {
                         dManager.updateShoesLedger(_shoes.value)
                         localDataManager.setUnsyncedChanges(false)
-                    } else {
-                        if (driveShoes.isNotEmpty() || _shoes.value.isEmpty()) {
-                            localDataManager.saveShoesLedger(driveShoes)
-                            _shoes.value = driveShoes
-                            updateWidget()
-                            updateTrackingNotification()
+                    }
+                } else {
+                    val driveShoes = dManager.getShoesLedger()
+                    if (localDataManager.hasUnsyncedChanges()) {
+                        if (settingsManager.autoSync.value) {
+                            dManager.updateShoesLedger(_shoes.value)
+                            localDataManager.setUnsyncedChanges(false)
                         }
+                    } else if (driveShoes.isNotEmpty() || _shoes.value.isEmpty()) {
+                        localDataManager.saveShoesLedger(driveShoes)
+                        _shoes.value = driveShoes
+                        refreshWidgetAndNotification()
                     }
                 }
             } catch (e: UserRecoverableAuthIOException) {
                 _uiState.value = UiState.AuthRequired(e.intent)
-            } catch (e: Exception) {
-                // Ignore offline errors
+            } catch (_: Exception) {
+                // Offline: keep local ledger
             }
         }
     }
 
     fun saveNewShoe(newId: String, name: String) {
-        viewModelScope.launch {
-            _uiState.value = UiState.Loading
-            try {
-                val ledger = _shoes.value.toMutableList()
-                val newShoe = ShoeRecord(
-                    shoeId = newId,
-                    name = name,
-                    totalSteps = 0L,
-                    totalDistance = 0.0,
-                    lastSyncTimestamp = System.currentTimeMillis(),
-                    isActive = false,
-                    stepGoal = settingsManager.defaultStepGoal.value
+        persistLedgerMutation(
+            successMsg = "Added $name",
+            transform = { ledger ->
+                ledger.add(
+                    ShoeRecord(
+                        shoeId = newId,
+                        name = name,
+                        totalSteps = 0L,
+                        totalDistance = 0.0,
+                        lastSyncTimestamp = System.currentTimeMillis(),
+                        isActive = false,
+                        stepGoal = settingsManager.defaultStepGoal.value
+                    )
                 )
-                ledger.add(newShoe)
-                
-                localDataManager.saveShoesLedger(ledger)
-                localDataManager.setUnsyncedChanges(true)
-                _shoes.value = ledger
-                updateWidget()
-                updateTrackingNotification()
-                _uiState.value = UiState.Success("Shoe added locally")
-
-                val dManager = driveManager
-                if (dManager != null) {
-                    try {
-                        dManager.updateShoesLedger(ledger)
-                        localDataManager.setUnsyncedChanges(false)
-                        _uiState.value = UiState.Success("Shoe added successfully")
-                    } catch (e: UserRecoverableAuthIOException) {
-                        _uiState.value = UiState.AuthRequired(e.intent)
-                    } catch (e: Exception) {
-                        // ignore
-                    }
-                }
-            } catch (e: Exception) {
-                _uiState.value = UiState.Error("Add failed: ${e.message}")
+                true
             }
-        }
+        )
     }
 
-    fun updateShoe(shoeId: String, newName: String, newSteps: Long, newDistance: Double, newStepGoal: Long = 10000L) {
-        viewModelScope.launch {
-            _uiState.value = UiState.Loading
-            try {
-                val ledger = _shoes.value.toMutableList()
-                val shoeIndex = ledger.indexOfFirst { it.shoeId == shoeId }
-                if (shoeIndex != -1) {
-                    val updatedShoe = ledger[shoeIndex].copy(
-                        name = newName, 
-                        totalSteps = newSteps, 
-                        totalDistance = newDistance,
-                        stepGoal = newStepGoal
-                    )
-                    ledger[shoeIndex] = updatedShoe
-                    
-                    localDataManager.saveShoesLedger(ledger)
-                    localDataManager.setUnsyncedChanges(true)
-                    _shoes.value = ledger
-                    updateWidget()
-                    updateTrackingNotification()
-                    _uiState.value = UiState.Success("Shoe updated locally")
-
-                    val dManager = driveManager
-                    if (dManager != null) {
-                        try {
-                            dManager.updateShoesLedger(ledger)
-                            localDataManager.setUnsyncedChanges(false)
-                            _uiState.value = UiState.Success("Shoe updated successfully")
-                        } catch (e: UserRecoverableAuthIOException) {
-                            _uiState.value = UiState.AuthRequired(e.intent)
-                        } catch (e: Exception) {
-                            // ignore
-                        }
-                    }
-                } else {
-                    _uiState.value = UiState.Error("Shoe not found")
-                }
-            } catch (e: Exception) {
-                _uiState.value = UiState.Error("Update failed: ${e.message}")
+    fun updateShoe(shoeId: String, newName: String, newSteps: Long, newDistanceKm: Double, newStepGoal: Long) {
+        persistLedgerMutation(
+            successMsg = "Updated $newName",
+            transform = { ledger ->
+                val idx = ledger.indexOfFirst { it.shoeId == shoeId }
+                if (idx == -1) return@persistLedgerMutation false
+                ledger[idx] = ledger[idx].copy(
+                    name = newName,
+                    totalSteps = newSteps,
+                    totalDistance = newDistanceKm,
+                    stepGoal = newStepGoal
+                )
+                true
             }
-        }
+        )
     }
 
     fun deleteShoe(shoeId: String) {
+        persistLedgerMutation(
+            successMsg = "Shoe removed",
+            transform = { ledger ->
+                if (trackingCoordinator.stepSensorManager.getBaselineShoeId() == shoeId) {
+                    trackingCoordinator.stepSensorManager.clearBaseline()
+                }
+                ledger.removeAll { it.shoeId == shoeId }
+            }
+        )
+    }
+
+    private fun persistLedgerMutation(successMsg: String, transform: (MutableList<ShoeRecord>) -> Boolean) {
         viewModelScope.launch {
             _uiState.value = UiState.Loading
             try {
                 val ledger = _shoes.value.toMutableList()
-                val removed = ledger.removeAll { it.shoeId == shoeId }
-                if (removed) {
-                    localDataManager.saveShoesLedger(ledger)
-                    localDataManager.setUnsyncedChanges(true)
-                    _shoes.value = ledger
-                    updateWidget()
-                    updateTrackingNotification()
-                    _uiState.value = UiState.Success("Shoe deleted locally")
-
-                    val dManager = driveManager
-                    if (dManager != null) {
-                        try {
-                            dManager.updateShoesLedger(ledger)
-                            localDataManager.setUnsyncedChanges(false)
-                            _uiState.value = UiState.Success("Shoe deleted successfully")
-                        } catch (e: UserRecoverableAuthIOException) {
-                            _uiState.value = UiState.AuthRequired(e.intent)
-                        } catch (e: Exception) {
-                            // ignore
-                        }
-                    }
-                } else {
+                if (!transform(ledger)) {
                     _uiState.value = UiState.Error("Shoe not found")
+                    return@launch
                 }
+                localDataManager.saveShoesLedger(ledger)
+                localDataManager.setUnsyncedChanges(true)
+                _shoes.value = ledger
+                refreshWidgetAndNotification()
+                _uiState.value = UiState.Success(successMsg)
+                syncToDriveIfEnabled(ledger)
             } catch (e: Exception) {
-                _uiState.value = UiState.Error("Delete failed: ${e.message}")
+                _uiState.value = UiState.Error("Operation failed: ${e.message}")
             }
         }
-    }
-
-    fun signOutAccount() {
-        authManager.signOut {
-            _signedInEmail.value = null
-            driveManager = null
-            _uiState.value = UiState.Idle
-        }
-    }
-
-    fun triggerSignIn() {
-        _uiState.value = UiState.AuthRequired(authManager.getSignInIntent())
-    }
-
-    fun wipeAllData() {
-        viewModelScope.launch {
-            _uiState.value = UiState.Loading
-            try {
-                localDataManager.clearAllLocalData()
-                val dManager = driveManager
-                if (dManager != null) {
-                    try {
-                        dManager.clearShoesLedger()
-                    } catch (e: Exception) {
-                        // ignore Drive deletion errors if offline
-                    }
-                }
-                _shoes.value = emptyList()
-                updateWidget()
-                trackingNotificationManager.cancelNotification()
-                _uiState.value = UiState.Success("All data wiped successfully")
-            } catch (e: Exception) {
-                _uiState.value = UiState.Error("Wipe failed: ${e.message}")
-            }
-        }
-    }
-
-    fun setShowActiveShoeNotification(enabled: Boolean) {
-        settingsManager.setShowActiveShoeNotification(enabled)
-        updateTrackingNotification()
-    }
-
-    fun setDefaultStepGoal(goal: Long) {
-        settingsManager.setDefaultStepGoal(goal)
-    }
-
-    fun setEnableStepTracking(enabled: Boolean) {
-        settingsManager.setEnableStepTracking(enabled)
     }
 
     fun moveShoeLocal(fromIndex: Int, toIndex: Int) {
         val ledger = _shoes.value.toMutableList()
-        if (fromIndex < 0 || fromIndex >= ledger.size || toIndex < 0 || toIndex >= ledger.size) return
-        
+        if (fromIndex !in ledger.indices || toIndex !in ledger.indices) return
         val item = ledger.removeAt(fromIndex)
         ledger.add(toIndex, item)
         _shoes.value = ledger
@@ -402,51 +314,167 @@ class ShoeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun syncLedger() {
         viewModelScope.launch {
+            val ledger = _shoes.value
+            localDataManager.saveShoesLedger(ledger)
+            localDataManager.setUnsyncedChanges(true)
+            updateWidget()
+            syncToDriveIfEnabled(ledger)
+        }
+    }
+
+    fun manualSyncNow() {
+        viewModelScope.launch {
+            val ledger = _shoes.value
+            localDataManager.saveShoesLedger(ledger)
+            val dManager = driveManager
+            if (dManager == null) {
+                _snackbarMessage.value = "Saved locally. Sign in to sync with Google Drive."
+                return@launch
+            }
             try {
-                val ledger = _shoes.value
-                localDataManager.saveShoesLedger(ledger)
-                localDataManager.setUnsyncedChanges(true)
-                updateWidget()
-                
-                val dManager = driveManager
-                if (dManager != null) {
-                    try {
-                        dManager.updateShoesLedger(ledger)
-                        localDataManager.setUnsyncedChanges(false)
-                    } catch (e: Exception) {
-                        // ignore
-                    }
-                }
-            } catch (e: Exception) {
-                // ignore
+                dManager.updateShoesLedger(ledger)
+                localDataManager.setUnsyncedChanges(false)
+                _snackbarMessage.value = "Synced with Google Drive"
+            } catch (e: UserRecoverableAuthIOException) {
+                _uiState.value = UiState.AuthRequired(e.intent)
+            } catch (_: Exception) {
+                _snackbarMessage.value = "Sync failed (offline?)"
             }
         }
     }
 
-    fun exportDataToCsv(context: android.content.Context, uri: android.net.Uri) {
+    private suspend fun syncToDriveIfEnabled(ledger: List<ShoeRecord>) {
+        if (!settingsManager.autoSync.value) return
+        val dManager = driveManager ?: return
+        try {
+            dManager.updateShoesLedger(ledger)
+            localDataManager.setUnsyncedChanges(false)
+        } catch (e: UserRecoverableAuthIOException) {
+            _uiState.value = UiState.AuthRequired(e.intent)
+        } catch (_: Exception) {
+            // Stay dirty; will push when online
+        }
+    }
+
+    fun signOutAccount() {
+        authManager.signOut {
+            _signedInEmail.value = null
+            driveManager = null
+            _snackbarMessage.value = "Signed out"
+        }
+    }
+
+    private fun refreshWidgetAndNotification() {
+        updateWidget()
+        updateTrackingNotification()
+    }
+
+    fun setShowActiveShoeNotification(enabled: Boolean) {
+        settingsManager.setShowActiveShoeNotification(enabled)
+        updateTrackingNotification()
+    }
+
+    fun confirmNfcToggle() {
+        val target = _pendingNfcConfirmShoe.value ?: return
+        _pendingNfcConfirmShoe.value = null
+        toggleShoeState(target.shoeId)
+    }
+
+    fun setTrackingSource(source: String) {
+        settingsManager.setTrackingSource(source)
+        refreshDiagnostics()
+        startLiveUpdates()
+    }
+
+    fun checkForUpdates(silent: Boolean = false) {
+        val repo = settingsManager.getEffectiveGithubRepo()
+        if (repo.isBlank()) {
+            if (!silent) {
+                _updateState.value = UpdateState.Error("Set a GitHub repo (owner/repo) in Settings first")
+            }
+            return
+        }
+        viewModelScope.launch {
+            if (!silent) _updateState.value = UpdateState.Checking
+            val result = updateManager.checkForUpdate(repo, BuildConfig.VERSION_NAME)
+            if (silent && (result is UpdateState.UpToDate || result is UpdateState.Error)) {
+                _updateState.value = UpdateState.Idle
+            } else {
+                _updateState.value = result
+            }
+        }
+    }
+
+    fun downloadAndInstallUpdate(release: GitHubReleaseInfo) {
+        viewModelScope.launch {
+            _updateState.value = UpdateState.Downloading(release, 0)
+            val result = updateManager.downloadApk(release) { percent ->
+                _updateState.value = UpdateState.Downloading(release, percent)
+            }
+            result.onSuccess { file ->
+                _updateState.value = UpdateState.ReadyToInstall(release, file)
+            }.onFailure { err ->
+                _updateState.value = UpdateState.Error(err.message ?: "APK download failed")
+            }
+        }
+    }
+
+    fun wipeAllData() {
+        viewModelScope.launch {
+            _uiState.value = UiState.Loading
+            try {
+                trackingCoordinator.stepSensorManager.clearBaseline()
+                localDataManager.clearAllLocalData()
+                try { driveManager?.clearShoesLedger() } catch (_: Exception) {}
+                _shoes.value = emptyList()
+                _activeShoeLiveStats.value = LiveTrackingStats()
+                stopLiveUpdates()
+                updateWidget()
+                trackingNotificationManager.cancelNotification()
+                _snackbarMessage.value = "All data wiped"
+                _uiState.value = UiState.Idle
+            } catch (e: Exception) {
+                _uiState.value = UiState.Error("Wipe failed: ${e.message}")
+            }
+        }
+    }
+
+    fun exportDataToCsv(context: Context, uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val ledger = _shoes.value
-                val unit = settingsManager.distanceUnit.value
-                val unitLabel = if (unit == SettingsManager.UNIT_MI) "mi" else "km"
-                val csvHeader = "Shoe ID,Name,Total Steps,Total Distance ($unitLabel),Last Sync Timestamp,Is Active,Step Goal\n"
-                val csvContent = StringBuilder(csvHeader)
-                for (shoe in ledger) {
+                val unitLabel = settingsManager.distanceUnitLabel()
+                val sb = StringBuilder("Shoe ID,Name,Total Steps,Total Distance ($unitLabel),Last Sync Timestamp,Is Active,Step Goal\n")
+                for (shoe in _shoes.value) {
                     val nameEscaped = shoe.name.replace("\"", "\"\"")
-                    val distance = settingsManager.convertDistance(shoe.totalDistance)
-                    csvContent.append("${shoe.shoeId},\"$nameEscaped\",${shoe.totalSteps},$distance,${shoe.lastSyncTimestamp},${shoe.isActive},${shoe.stepGoal}\n")
+                    val distance = String.format("%.3f", settingsManager.convertDistance(shoe.totalDistance))
+                    sb.append("${shoe.shoeId},\"$nameEscaped\",${shoe.totalSteps},$distance,${shoe.lastSyncTimestamp},${shoe.isActive},${shoe.stepGoal}\n")
                 }
-                context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                    outputStream.write(csvContent.toString().toByteArray(Charsets.UTF_8))
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(sb.toString().toByteArray(Charsets.UTF_8))
                 }
-                _uiState.value = UiState.Success("Exported to CSV successfully")
+                _snackbarMessage.value = "Exported shoes_export.csv"
             } catch (e: Exception) {
-                _uiState.value = UiState.Error("Failed to export: ${e.message}")
+                _snackbarMessage.value = "Export failed: ${e.message}"
             }
         }
     }
 
-    fun clearState() {
-        _uiState.value = UiState.Idle
+    private fun updateWidget() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                ShoeWidget().updateAll(getApplication())
+            } catch (_: Exception) {
+                // Ignore background refresh error
+            }
+        }
+    }
+
+    private fun updateTrackingNotification() {
+        val activeShoe = _shoes.value.firstOrNull { it.isActive }
+        trackingNotificationManager.updateNotification(
+            activeShoe,
+            settingsManager.showActiveShoeNotification.value,
+            _activeShoeLiveStats.value.steps.takeIf { it > 0L }
+        )
     }
 }
